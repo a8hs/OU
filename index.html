@@ -22,7 +22,10 @@ button{cursor:pointer}
 a{color:inherit}
 img{max-width:100%}
 .site{max-width:1440px;min-height:100vh;margin:auto;background:#fff;box-shadow:var(--shadow)}
-.govbar{display:flex;justify-content:space-between;padding:7px clamp(18px,5vw,68px);background:var(--dark);color:rgba(255,255,255,.6);font-size:10px}
+.govbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:7px clamp(18px,5vw,68px);background:var(--dark);color:rgba(255,255,255,.72);font-size:10px}
+.govbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gov-bgm-btn{padding:2px 8px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-size:9px;font-weight:800}
+.gov-bgm-btn:hover,.gov-bgm-btn.active{background:#fff;color:var(--navy);border-color:#fff}
 .header{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 3px 15px rgba(8,34,57,.08)}
 .header-main{display:flex;align-items:center;justify-content:space-between;min-height:78px;padding:11px clamp(18px,5vw,68px)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
@@ -83,150 +86,31 @@ img{max-width:100%}
 .subnav button{padding:13px 18px;border:0;border-right:1px solid var(--line);background:transparent;color:#61707a;font-size:11px;font-weight:900;white-space:nowrap}
 .subnav button:hover{background:#fff;color:var(--navy)}
 
-.greeting{
-max-width:980px;
-margin:0 auto;
-}
-.letter{
-padding:clamp(27px,5vw,46px);
-background:#fff;
-border:1px solid var(--line);
-overflow:hidden;
-}
-.director-portrait{
-float:left;
-width:clamp(145px,20vw,205px);
-margin:0 24px 14px 0;
-background:var(--navy);
-border:1px solid var(--line);
-}
-.director-portrait img{
-display:block;
-width:100%;
-aspect-ratio:3/4;
-object-fit:cover;
-object-position:center top;
-filter:grayscale(.05) saturate(.98);
-opacity:.92;
-}
-.director-caption{
-padding:11px 13px;
-background:var(--navy);
-color:#fff;
-}
-.director-caption small{
-display:block;
-color:#a7c4d8;
-font-size:8px;
-font-weight:900;
-letter-spacing:.08em;
-}
-.director-caption b{
-display:block;
-margin-top:2px;
-font-size:12px;
-line-height:1.45;
-}
-.letter h3{
-margin:0 0 20px;
-color:var(--navy);
-font:900 clamp(23px,4vw,34px)/1.4 Georgia,"Noto Serif KR",serif;
-}
-.letter p{
-margin:0 0 15px;
-color:#596771;
-font-size:13px;
-line-height:2;
-}
-.letter-clear{
-clear:both;
-}
-.signature{
-margin-top:20px;
-text-align:right;
-color:var(--navy);
-font-weight:900;
-}
+.greeting{max-width:980px;margin:0 auto}
+.letter{padding:clamp(27px,5vw,46px);background:#fff;border:1px solid var(--line);overflow:hidden}
+.director-portrait{float:left;width:clamp(145px,20vw,205px);margin:0 24px 14px 0;background:var(--navy);border:1px solid var(--line)}
+.director-portrait img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;filter:grayscale(.05) saturate(.98);opacity:.92}
+.director-caption{padding:11px 13px;background:var(--navy);color:#fff}
+.director-caption small{display:block;color:#a7c4d8;font-size:8px;font-weight:900;letter-spacing:.08em}
+.director-caption b{display:block;margin-top:2px;font-size:12px;line-height:1.45}
+.letter h3{margin:0 0 20px;color:var(--navy);font:900 clamp(23px,4vw,34px)/1.4 Georgia,"Noto Serif KR",serif}
+.letter p{margin:0 0 15px;color:#596771;font-size:13px;line-height:2}
+.letter-clear{clear:both}
+.signature{margin-top:20px;text-align:right;color:var(--navy);font-weight:900}
 
-.trainee-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-gap:16px;
-margin-bottom:28px;
-}
-.trainee-card{
-position:relative;
-overflow:hidden;
-background:#fff;
-border:1px solid var(--line);
-box-shadow:0 5px 18px rgba(8,34,57,.06);
-}
-.trainee-photo-wrap{
-position:relative;
-overflow:hidden;
-background:#cbd3d9;
-}
-.trainee-photo{
-display:block;
-width:100%;
-aspect-ratio:3/4;
-object-fit:cover;
-object-position:center top;
-filter:grayscale(.12) saturate(.95);
-}
-.trainee-number{
-position:absolute;
-left:0;
-top:0;
-padding:7px 10px;
-background:rgba(6,24,39,.93);
-color:#fff;
-font-size:9px;
-font-weight:900;
-letter-spacing:.08em;
-}
-.trainee-state{
-position:absolute;
-right:8px;
-bottom:8px;
-padding:4px 8px;
-background:#e7eff5;
-color:var(--blue);
-border:1px solid rgba(255,255,255,.8);
-font-size:9px;
-font-weight:900;
-}
-.trainee-state.danger{
-background:var(--red);
-color:#fff;
-}
-.trainee-info{
-padding:16px;
-}
-.trainee-info em{
-color:var(--blue);
-font-size:9px;
-font-style:normal;
-font-weight:900;
-letter-spacing:.08em;
-}
-.trainee-info h3{
-margin:5px 0 1px;
-color:var(--navy);
-font-size:19px;
-}
-.trainee-info small{
-color:#84909a;
-font-size:10px;
-}
-.trainee-info p{
-margin:11px 0 0;
-padding-top:10px;
-border-top:1px solid #e1e6e9;
-color:#5e6c76;
-font-size:10px;
-line-height:1.7;
-}
+.trainee-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:28px}
+.trainee-card{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 5px 18px rgba(8,34,57,.06);cursor:pointer;transition:transform .16s ease,box-shadow .16s ease}
+.trainee-card:hover,.person:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(8,34,57,.14)}
+.trainee-photo-wrap{position:relative;overflow:hidden;background:#cbd3d9}
+.trainee-photo{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;filter:grayscale(.12) saturate(.95)}
+.trainee-number{position:absolute;left:0;top:0;padding:7px 10px;background:rgba(6,24,39,.93);color:#fff;font-size:9px;font-weight:900;letter-spacing:.08em}
+.trainee-state{position:absolute;right:8px;bottom:8px;padding:4px 8px;background:#e7eff5;color:var(--blue);border:1px solid rgba(255,255,255,.8);font-size:9px;font-weight:900}
+.trainee-state.danger{background:var(--red);color:#fff}
+.trainee-info{padding:16px}
+.trainee-info em{color:var(--blue);font-size:9px;font-style:normal;font-weight:900;letter-spacing:.08em}
+.trainee-info h3{margin:5px 0 1px;color:var(--navy);font-size:19px}
+.trainee-info small{color:#84909a;font-size:10px}
+.trainee-info p{margin:11px 0 0;padding-top:10px;border-top:1px solid #e1e6e9;color:#5e6c76;font-size:10px;line-height:1.7}
 
 .number-grid,.facility-grid,.system-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
 .number-card,.facility{padding:25px 20px;background:#fff;border:1px solid var(--line)}
@@ -243,7 +127,7 @@ line-height:1.7;
 .system{padding:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
 .system h3{margin:0 0 8px;font-size:15px}.system p{margin:0;color:rgba(255,255,255,.64);font-size:11px}
 .people-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
-.person{overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 5px 18px rgba(8,34,57,.06)}
+.person{overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 5px 18px rgba(8,34,57,.06);cursor:pointer;transition:transform .16s ease,box-shadow .16s ease}
 .person img{width:100%;aspect-ratio:3/4;display:block;object-fit:cover;object-position:center top;filter:grayscale(.04) saturate(.90)}
 .person div{padding:16px}.person em{color:var(--blue);font-size:9px;font-style:normal;font-weight:900;letter-spacing:.1em}
 .person h3{margin:5px 0 1px;color:var(--navy);font-size:19px}.person small{color:#84909a}
@@ -252,9 +136,10 @@ line-height:1.7;
 table{width:100%;min-width:750px;border-collapse:collapse}
 th{padding:13px;background:var(--navy);color:#fff;font-size:10px;text-align:left}
 td{padding:14px 13px;border-bottom:1px solid #e1e6ea;color:#57646e;font-size:11px}
+tbody tr.clickable-row{cursor:pointer}
+tbody tr.clickable-row:hover td{background:#f2f6f9}
 .status{padding:3px 7px;background:#e7eff5;color:var(--blue);font-size:9px;font-weight:900}
 .status.red{background:#f5e5e6;color:var(--red)}
-.mobile-register{display:none}
 .board-tools{display:flex;justify-content:space-between;gap:12px;margin-bottom:15px}
 .categories{display:flex;gap:5px;overflow-x:auto}
 .category{padding:8px 11px;border:1px solid var(--line);background:#fff;color:#64717b;font-size:10px;font-weight:900;white-space:nowrap}
@@ -303,276 +188,132 @@ textarea.control{min-height:100px;resize:vertical}.custom{display:none;margin-to
 .btn{min-width:132px;padding:11px 17px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-size:11px;font-weight:900}.btn.light{background:#fff;color:var(--navy)}
 .result{display:none;margin-top:24px;border:2px solid var(--navy);background:#f5f7f8}.result.open{display:block}.result-title{padding:14px 17px;background:#dfe8ee;color:var(--navy);font-weight:900}.result-body{padding:17px}.result textarea{width:100%;min-height:370px;padding:16px;border:1px solid #bac6cf;background:#fff;font-size:11px;line-height:1.8}
 .related{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.agency{position:relative;padding:24px;background:#fff;border:1px solid var(--line);text-decoration:none}.agency:after{content:"↗";position:absolute;right:20px;top:17px;color:var(--blue);font-size:20px}.agency small{color:var(--blue);font-weight:900}.agency h3{margin:7px 0;color:var(--navy)}.agency p{margin:0;color:#78848d;font-size:9px;word-break:break-all}
-.footer{padding:34px 20px 95px;background:var(--dark);color:rgba(255,255,255,.43);text-align:center;font-size:9px}
+.footer{padding:34px 20px 104px;background:var(--dark);color:rgba(255,255,255,.43);text-align:center;font-size:9px}
 .mobile-nav{display:none}.toast{position:fixed;left:50%;bottom:24px;z-index:500;padding:11px 17px;transform:translate(-50%,25px);background:var(--dark);color:#fff;font-size:11px;font-weight:900;opacity:0;pointer-events:none;transition:.25s}.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ===== 상세 프로필(관공서 신상명세 문서) ===== */
+.dossier-topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy)}
+.dossier-topbar-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:11px;color:var(--muted)}
+.dossier-stamp{padding:3px 8px;border:1px solid var(--red);color:var(--red);font-size:10px;font-weight:900;letter-spacing:.08em}
+.dossier-sheet{background:#fff;border:2px solid var(--navy);box-shadow:0 10px 30px rgba(8,34,57,.08)}
+.dossier-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 24px;background:var(--navy);color:#fff}
+.dossier-head small{display:block;color:#a7c4d8;font-size:9px;font-weight:900;letter-spacing:.14em}
+.dossier-head h3{margin:4px 0 0;font-size:22px}
+.dossier-body{padding:24px}
+.dossier-top-grid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:24px;align-items:start}
+.gallery-box{border:1px solid var(--line);background:#f4f7f9}
+.gallery-stage{position:relative;background:#0d2d49;overflow:hidden}
+.gallery-stage img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top}
+.gallery-code{position:absolute;left:0;bottom:0;padding:5px 10px;background:rgba(6,24,39,.86);color:#fff;font-size:10px;font-weight:900}
+.gallery-controls{display:grid;grid-template-columns:44px 1fr 44px;border-top:1px solid var(--line);background:#fff}
+.gallery-controls button{height:40px;border:0;background:#fff;color:var(--navy);font-weight:900}
+.gallery-controls button:hover{background:#eef3f7}
+.gallery-label{display:grid;place-items:center;font-size:11px;font-weight:900;color:var(--navy);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.situation-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.situation-tabs button{padding:9px 6px;border:0;border-right:1px solid var(--line);background:#f5f7f8;color:#5b6973;font-size:10px;font-weight:900}
+.situation-tabs button:last-child{border-right:0}
+.situation-tabs button.active{background:var(--navy);color:#fff}
+.spec-table{width:100%;min-width:0;border-collapse:collapse;border:1px solid var(--line)}
+.spec-table th,.spec-table td{padding:12px 14px;border:1px solid var(--line);font-size:12px;line-height:1.6}
+.spec-table th{width:130px;background:#eef3f7;color:var(--navy);font-weight:900;text-align:left}
+.spec-table td{background:#fff;color:var(--text)}
+.secret-block{margin-top:24px;border:1px solid #b9c6cf;background:#f8fafc}
+.secret-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#193752;color:#fff;font-size:11px;font-weight:900;letter-spacing:.06em}
+.secret-body{padding:20px 22px;color:#2a353e;font-size:13px;line-height:2;white-space:pre-line}
+
+/* 인물별 BGM 예약 슬롯 */
+.char-bgm-slot{margin-top:20px;border:1px dashed #9cb0bf;background:#f4f7f9}
+.char-bgm-head{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px dashed #b9c6cf;color:var(--navy);font-size:11px;font-weight:900}
+.char-bgm-body{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;font-size:12px;color:var(--muted)}
+.char-bgm-badge{padding:3px 8px;background:#e4ebf0;color:#465967;font-size:10px;font-weight:900}
+
+/* ===== 플로팅 전체 플리 위젯 ===== */
+.bgm-fab{position:fixed;right:18px;bottom:18px;z-index:420;display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid rgba(255,255,255,.25);background:var(--navy);color:#fff;box-shadow:0 10px 26px rgba(6,24,39,.28);font-size:11px;font-weight:900}
+.bgm-fab .dot{width:8px;height:8px;border-radius:50%;background:#7f96a8}
+.bgm-fab.playing .dot{background:#6ee7b7;box-shadow:0 0 8px #6ee7b7}
+.bgm-panel{display:none;position:fixed;right:18px;bottom:66px;z-index:420;width:min(330px,calc(100vw - 36px));border:2px solid var(--navy);background:#fff;box-shadow:var(--shadow)}
+.bgm-panel.open{display:block}
+.bgm-panel-head{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:var(--navy);color:#fff;font-size:11px;font-weight:900}
+.bgm-panel-head button{border:0;background:none;color:#fff;font-size:13px;padding:0 2px}
+.bgm-panel-body{padding:12px 14px}
+.bgm-now{font-size:12px;font-weight:900;color:var(--navy);margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bgm-controls{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.bgm-controls button{padding:6px 10px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-size:10px;font-weight:900}
+.bgm-controls button.primary{background:var(--navy);color:#fff}
+.bgm-seek{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--muted);margin-bottom:8px}
+.bgm-seek input{flex:1;accent-color:var(--navy)}
+.bgm-tracks{border-top:1px solid var(--line);margin-top:6px}
+.bgm-track{display:flex;justify-content:space-between;width:100%;padding:7px 4px;border:0;border-bottom:1px solid #eef2f5;background:none;text-align:left;font-size:11px;color:var(--text)}
+.bgm-track.active{color:var(--navy);font-weight:900}
+.bgm-err{font-size:10px;color:var(--red);min-height:14px}
+
 @media(max-width:800px){
-body{background:#fff}.site{box-shadow:none}.govbar,.header-links,.desktop-nav,.subnav{display:none}.header-main{min-height:61px;padding:8px 14px}.seal{width:39px;height:39px;flex-basis:39px}.brand-en{font-size:6px}.brand-ko{font-size:15px}
+body{background:#fff}.site{box-shadow:none}.govbar-left-sub,.header-links,.desktop-nav,.subnav{display:none}.header-main{min-height:61px;padding:8px 14px}.seal{width:39px;height:39px;flex-basis:39px}.brand-en{font-size:6px}.brand-ko{font-size:15px}
 .page{display:block!important;min-height:0}.page+.page{border-top:7px solid #dfe5e9}
+#profile{display:none!important}
+#profile.mobile-open{display:block!important;border-top:4px solid var(--navy)}
 .hero{min-height:500px}.hero-content{padding:95px 21px 57px}.hero h1{font-size:41px}.hero p{font-size:13px}
 .home-area{padding:28px 14px 52px}.quick{grid-template-columns:repeat(2,1fr);margin-top:-55px}.quick button:nth-child(2){border-right:0}.quick button:nth-child(-n+2){border-bottom:1px solid var(--line)}
-.home-grid,.route,.notice-layout{grid-template-columns:1fr}
-.director-portrait{
-width:132px;
-margin:0 16px 10px 0;
-}
-.director-caption{
-padding:8px 9px;
-}
-.director-caption b{
-font-size:10px;
-}
-.trainee-grid{
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:9px;
-}
-.trainee-info{
-padding:11px;
-}
-.trainee-info h3{
-font-size:16px;
-}
-.trainee-info p{
-font-size:9px;
-}
+.home-grid,.route,.notice-layout,.dossier-top-grid{grid-template-columns:1fr}
+.director-portrait{width:132px;margin:0 16px 10px 0}.director-caption{padding:8px 9px}.director-caption b{font-size:10px}
+.trainee-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.trainee-info{padding:11px}.trainee-info h3{font-size:16px}.trainee-info p{font-size:9px}
 .number-grid,.facility-grid,.system-grid{grid-template-columns:repeat(2,1fr)}
 .timeline{display:block;padding-left:22px}.timeline:before{left:24px;right:auto;top:20px;bottom:20px;width:2px;height:auto}.step{min-height:78px;padding-left:64px;text-align:left}.step b{position:absolute;left:0;margin:0}.step h3{margin-top:0}
 .people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.person div{padding:11px}.person h3{font-size:16px}.person p{font-size:9px}
-.table-wrap{display:none}.mobile-register{display:grid;gap:8px}.mobile-register article{padding:16px;background:#fff;border:1px solid var(--line)}.mobile-register b{color:var(--navy)}.mobile-register p{margin:5px 0 0;color:#697680;font-size:10px}
-.board-tools{display:block}.search{min-width:0;margin-top:9px}.board-row{grid-template-columns:42px 1fr 64px}.board-row>*:nth-child(2),.board-row>*:nth-child(4),.board-row>*:nth-child(6){display:none}.board-row .post-title{white-space:normal}
+.table-wrap{display:none}.board-tools{display:block}.search{min-width:0;margin-top:9px}.board-row{grid-template-columns:42px 1fr 64px}.board-row>*:nth-child(2),.board-row>*:nth-child(4),.board-row>*:nth-child(6){display:none}.board-row .post-title{white-space:normal}
 .scores{grid-template-columns:repeat(2,1fr)}.score:nth-child(2){border-right:0}.score:nth-child(-n+2){border-bottom:1px solid var(--line)}
 .notice-menu{display:flex;overflow-x:auto;margin-bottom:12px}.notice-menu button{width:auto;flex:0 0 auto;border-right:1px solid var(--line);white-space:nowrap}
 .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.related{grid-template-columns:1fr}
 .mobile-nav{position:fixed;left:0;right:0;bottom:0;z-index:300;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid #b9c5ce;box-shadow:0 -5px 18px rgba(8,34,57,.12)}
-.mobile-nav button{min-height:60px;padding:6px 2px;border:0;background:#fff;color:#687680;font-size:8px;font-weight:900}.mobile-nav b{display:block;color:var(--navy);font-size:16px}.toast{bottom:75px}
+.mobile-nav button{min-height:60px;padding:6px 2px;border:0;background:#fff;color:#687680;font-size:8px;font-weight:900}.mobile-nav b{display:block;color:var(--navy);font-size:16px}
+.bgm-fab{bottom:74px;right:12px;padding:8px 11px;font-size:10px}
+.bgm-panel{bottom:118px;right:12px}
+.toast{bottom:124px}
+.spec-table th{width:96px}
 }
 @media(max-width:430px){.number-grid,.facility-grid,.system-grid{grid-template-columns:1fr}}
 @media print{body *{visibility:hidden!important}.result,.result *{visibility:visible!important}.result{display:block!important;position:absolute;inset:0;margin:0;border:0}.result textarea{min-height:900px;border:0}.result .actions{display:none}}
-/* ===== PATCH 01: 소장 인사 영역 안정화 ===== */
-#director{
-position:relative;
-isolation:isolate;
-scroll-margin-top:132px;
-overflow:visible;
-}
-#director .head{
-position:relative;
-z-index:2;
-width:100%;
-}
-.greeting{
-position:relative;
-z-index:1;
-width:100%;
-min-width:0;
-}
-.letter{
-display:flow-root;
-width:100%;
-min-width:0;
-contain:layout paint;
-}
-.letter::after{
-content:"";
-display:block;
-clear:both;
-}
-.director-portrait{
-max-width:100%;
-}
 
-/* ===== PATCH 02: 게시글 이미지 ===== */
-.article-media{
-position:relative;
-display:grid;
-place-items:center;
-width:100%;
-max-width:760px;
-min-height:260px;
-margin:0 0 24px;
-overflow:hidden;
-border:1px solid #c8d1d8;
-background:#dfe4e8;
-color:#66737c;
-text-align:center;
-}
-.article-media img{
-display:block;
-width:100%;
-max-height:520px;
-object-fit:cover;
-}
-.article-media-placeholder{
-display:grid;
-place-items:center;
-width:100%;
-min-height:260px;
-padding:24px;
-background:
-linear-gradient(135deg,rgba(255,255,255,.22),transparent 45%),
-#d7dde1;
-color:#596670;
-font-size:12px;
-font-weight:800;
-}
-.article-media-placeholder span{
-padding:9px 12px;
-border:1px solid rgba(89,102,112,.35);
-background:rgba(255,255,255,.38);
-}
-
-/* ===== PATCH 03: 자유게시판 게시글 ===== */
-.article.community-article{
-border-color:#c7d0d7;
-}
-.community-article .article-head{
-padding:18px 22px;
-border-top-width:2px;
-}
-.community-article .article-head h3{
-margin:5px 0 3px;
-font-family:inherit;
-font-size:19px;
-letter-spacing:-.025em;
-}
-.community-body{
-padding:22px;
-}
-.community-post-text{
-margin:0 0 20px;
-color:#303a42;
-font-size:13px;
-line-height:1.9;
-white-space:pre-line;
-}
-.community-comments{
-margin-top:22px;
-border-top:1px solid #aeb9c1;
-}
-.community-comments h4{
-margin:0;
-padding:12px 4px 9px;
-border-bottom:1px solid #d6dde2;
-color:#273a49;
-font-size:12px;
-}
-.community-comment{
-display:grid;
-grid-template-columns:112px minmax(0,1fr) auto;
-gap:10px;
-align-items:start;
-padding:9px 4px;
-border-bottom:1px solid #e3e7ea;
-background:#fff;
-}
-.community-comment.reply{
-margin-left:26px;
-padding-left:10px;
-border-left:2px solid #c6d0d7;
-}
-.comment-user{
-overflow:hidden;
-color:#53626d;
-font-size:10px;
-font-weight:800;
-text-overflow:ellipsis;
-white-space:nowrap;
-}
-.comment-text{
-margin:0;
-color:#303940;
-font-size:11px;
-line-height:1.65;
-word-break:break-word;
-}
-.comment-side{
-color:#929ca4;
-font-size:9px;
-white-space:nowrap;
-}
-.comment-like{
-margin-left:5px;
-color:#647d90;
-}
-.community-tag{
-display:inline-block;
-padding:2px 6px;
-background:#edf2f5;
-color:#506979;
-font-size:9px;
-font-weight:900;
-}
-
-/* ===== PATCH 04: 컴팩트 명령어 안내 ===== */
-.command-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:7px;
-margin-top:12px;
-}
-.command-card{
-display:grid;
-grid-template-columns:minmax(72px,auto) minmax(0,1fr);
-gap:10px;
-align-items:center;
-min-height:48px;
-padding:9px 11px;
-border:1px solid #d6dde2;
-background:#f8fafb;
-}
-.command-card code{
-display:inline-block;
-padding:4px 7px;
-background:var(--navy);
-color:#fff;
-font-family:inherit;
-font-size:10px;
-font-weight:900;
-text-align:center;
-white-space:nowrap;
-}
-.command-card p{
-margin:0;
-color:#5d6972;
-font-size:10px;
-line-height:1.55;
-}
-
-/* 게시판 모바일 보정 */
-@media(max-width:800px){
-#director{
-scroll-margin-top:72px;
-}
-.article-media,
-.article-media-placeholder{
-min-height:190px;
-}
-.community-body{
-padding:17px 14px;
-}
-.community-comment{
-grid-template-columns:76px minmax(0,1fr);
-gap:7px;
-}
-.comment-side{
-grid-column:2;
-margin-top:-4px;
-}
-.community-comment.reply{
-margin-left:14px;
-}
-.command-grid{
-grid-template-columns:1fr;
-}
-.command-card{
-grid-template-columns:78px minmax(0,1fr);
-}
-}
-
+/* ===== PATCH 01~04 ===== */
+#director{position:relative;isolation:isolate;scroll-margin-top:132px;overflow:visible}
+#director .head,.greeting,.letter{position:relative;width:100%;min-width:0}
+.letter{display:flow-root;contain:layout paint}
+.letter::after{content:"";display:block;clear:both}
+.director-portrait{max-width:100%}
+.article-media{position:relative;display:grid;place-items:center;width:100%;max-width:760px;min-height:260px;margin:0 0 24px;overflow:hidden;border:1px solid #c8d1d8;background:#dfe4e8;color:#66737c;text-align:center}
+.article-media img{display:block;width:100%;max-height:520px;object-fit:cover}
+.article-media-placeholder{display:grid;place-items:center;width:100%;min-height:260px;padding:24px;background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 45%),#d7dde1;color:#596670;font-size:12px;font-weight:800}
+.article-media-placeholder span{padding:9px 12px;border:1px solid rgba(89,102,112,.35);background:rgba(255,255,255,.38)}
+.article.community-article{border-color:#c7d0d7}
+.community-article .article-head{padding:18px 22px;border-top-width:2px}
+.community-article .article-head h3{margin:5px 0 3px;font-family:inherit;font-size:19px;letter-spacing:-.025em}
+.community-body{padding:22px}
+.community-post-text{margin:0 0 20px;color:#303a42;font-size:13px;line-height:1.9;white-space:pre-line}
+.community-comments{margin-top:22px;border-top:1px solid #aeb9c1}
+.community-comments h4{margin:0;padding:12px 4px 9px;border-bottom:1px solid #d6dde2;color:#273a49;font-size:12px}
+.community-comment{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 4px;border-bottom:1px solid #e3e7ea;background:#fff}
+.community-comment.reply{margin-left:26px;padding-left:10px;border-left:2px solid #c6d0d7}
+.comment-user{overflow:hidden;color:#53626d;font-size:10px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.comment-text{margin:0;color:#303940;font-size:11px;line-height:1.65;word-break:break-word}
+.comment-side{color:#929ca4;font-size:9px;white-space:nowrap}
+.comment-like{margin-left:5px;color:#647d90}
+.community-tag{display:inline-block;padding:2px 6px;background:#edf2f5;color:#506979;font-size:9px;font-weight:900}
+.command-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.command-card{display:grid;grid-template-columns:minmax(72px,auto) minmax(0,1fr);gap:10px;align-items:center;min-height:48px;padding:9px 11px;border:1px solid #d6dde2;background:#f8fafb}
+.command-card code{display:inline-block;padding:4px 7px;background:var(--navy);color:#fff;font-family:inherit;font-size:10px;font-weight:900;text-align:center;white-space:nowrap}
+.command-card p{margin:0;color:#5d6972;font-size:10px;line-height:1.55}
 </style>
 </head>
 <body>
 <div class="site">
-<div class="govbar"><span>국가교정교육관리청 산하 공공기관</span><span>대표 안내 07-111 · 보안등급 C</span></div>
+<div class="govbar">
+<span>국가교정교육관리청 산하 공공기관</span>
+<div class="govbar-right">
+<span class="govbar-left-sub">대표 안내 07-111 · 보안등급 C</span>
+<button id="govBgmToggle" class="gov-bgm-btn" type="button">♪ BGM 재생</button>
+<button id="govBgmPanelBtn" class="gov-bgm-btn" type="button">플리 메뉴</button>
+</div>
+</div>
 
 <header class="header">
 <div class="header-main">
@@ -606,18 +347,12 @@ grid-template-columns:78px minmax(0,1fr);
 <section id="institution" class="page">
 <nav class="subnav"><button data-anchor="director">소장 인사</button><button data-anchor="scale">기관 규모</button><button data-anchor="facilities">시설 안내</button><button data-anchor="curriculum">교육 과정</button><button data-anchor="systems">운영 제도</button></nav>
 <section id="director" class="section gray">
-<div class="head">
-<div class="eyebrow">DIRECTOR'S MESSAGE</div>
-<h2 class="title">소장 인사</h2>
-</div>
+<div class="head"><div class="eyebrow">DIRECTOR'S MESSAGE</div><h2 class="title">소장 인사</h2></div>
 <div class="greeting">
 <div class="letter">
 <div class="director-portrait">
-<img src="https://riru.ai/m/3OGI1r/_works/IMG_7573.webp" alt="국립 제7오메가교육소장">
-<div class="director-caption">
-<small>DIRECTOR · 52세</small>
-<b>국립 제7오메가교육소장</b>
-</div>
+<img src="https://ash.riru.ai/OU/Cap_1.webp" alt="국립 제7오메가교육소장">
+<div class="director-caption"><small>DIRECTOR · 52세</small><b>국립 제7오메가교육소장</b></div>
 </div>
 <h3>올바른 자리는<br>누구에게나 마련되어 있습니다.</h3>
 <p>국립 제7오메가교육소를 찾아주신 시민 여러분께 감사드립니다. 본 교육소는 교육 대상자가 자신의 본분과 사회적 책임을 이해하고 안정된 질서 속에서 사회로 복귀할 수 있도록 지원합니다.</p>
@@ -627,7 +362,7 @@ grid-template-columns:78px minmax(0,1fr);
 <div class="signature">국립 제7오메가교육소장 드림</div>
 </div>
 </div>
-</section>  
+</section>
 <section id="scale" class="section white"><div class="head"><div class="eyebrow">INSTITUTIONAL SCALE</div><h2 class="title">기관 규모</h2><p class="lead">법정 의무교육과 사회 복귀 심사를 수행하기 위한 전문 인력과 교육시설을 운영합니다.</p></div><div class="number-grid"><div class="number-card"><strong>10명</strong><b>교관 정원</b><small>보조·특수 담당 포함</small></div><div class="number-card"><strong>30명</strong><b>기수별 정원</b><small>보안등급별 분리 배치</small></div><div class="number-card"><strong>8주</strong><b>기본 과정</b><small>검증 실패 시 연장</small></div><div class="number-card"><strong>24H</strong><b>생활 관리</b><small>당직 교관 상시 배치</small></div></div></section>
 <section id="facilities" class="section gray"><div class="head"><div class="eyebrow">FACILITIES</div><h2 class="title">시설 안내</h2></div><div class="facility-grid">
 <article class="facility"><em>A</em><h3>생활동</h3><p>개인실, 3인실, 6인실, 보호 독방. 등급과 관리 필요도에 따라 배정됩니다.</p></article>
@@ -638,29 +373,34 @@ grid-template-columns:78px minmax(0,1fr);
 <article class="facility"><em>F</em><h3>공용동</h3><p>강당, 라운지, 식당과 시민 공개교육 참관실이 있습니다.</p></article>
 </div></section>
 <section id="curriculum" class="section white"><div class="head"><div class="eyebrow">EIGHT-WEEK CURRICULUM</div><h2 class="title">8주 교육 과정</h2></div><div class="timeline"><div class="step"><b>1</b><h3>재판·편입</h3><p>형질과 사유 확인</p></div><div class="step"><b>2</b><h3>입소·평가</h3><p>위험도 분류</p></div><div class="step"><b>3</b><h3>8주 교육</h3><p>이론·생활·관계</p></div><div class="step"><b>4</b><h3>판사 검증</h3><p>교육성과 확인</p></div><div class="step"><b>5</b><h3>사회 복귀</h3><p>퇴소·귀환·배치</p></div></div></section>
-<section id="systems" class="section navy"><div class="head"><div class="eyebrow">MANAGEMENT SYSTEM</div><h2 class="title">교육소 운영 제도</h2></div><div class="system-grid"><article class="system"><h3>주간 등급제</h3><p>매주 토요일 우수·일반·낙제·블랙 등급을 재산정합니다.</p></article><article class="system"><h3>담당 교관제</h3><p>교육 목표와 위험도에 맞춰 담당 교관 또는 사수를 배정합니다.</p></article><article class="system"><h3>판사 검증</h3><p>교육 종료 후 사회 적응 능력과 관계 제도 이해도를 검증합니다.</p></article><article class="system"><h3>공개 기록제</h3><p>공익적 가치가 인정된 교육 과정은 시민에게 공개됩니다.</p></article></div></section>
+<section id="systems" class="section navy"><div class="head"><div class="eyebrow">MANAGEMENT SYSTEM</div><h2 class="title">교육소 운영 제도</h2></div><div class="system-grid"><article class="system"><h3>주간 등급제</h3><p>일주일의 성적을 바탕으로 매주 토요일 우수·일반·낙제 등급을 재산정합니다.</p></article><article class="system"><h3>담당 교관제</h3><p>총 8주 동안 6명의 교관을 돌아가면서 한번씩 만납니다! 마지막 2주는 자유 선택.</p></article><article class="system"><h3>판사 검증</h3><p>교육 종료 후 '교화도'와 '숙련도'를 증명해야 퇴소할 수 있습니다.</p></article><article class="system"><h3>24시간 생중계</h3><p>공익적 가치가 인정된 교육 과정은 시민에게 공개됩니다.</p></article></div></section>
 </section>
 
 <section id="people" class="page">
-<section class="section navy"><div class="head"><div class="eyebrow">FACULTY REGISTER</div><h2 class="title">패컬티 현황</h2><p class="lead">공개 가능한 인사정보만 표시됩니다.</p></div><div id="facultyGrid" class="people-grid"></div></section>
-<section class="section gray"><div class="head"><div class="eyebrow">PUBLIC TRAINEE REGISTER</div><h2 class="title">교육생 공개 명부</h2><p class="lead">사회 안전과 시민의 알 권리를 위해 수번과 편입 사유를 공개합니다.</p></div>
+<section class="section navy"><div class="head"><div class="eyebrow">FACULTY REGISTER</div><h2 class="title">패컬티 현황</h2><p class="lead">카드를 누르면 관공서 신상명세 및 기밀 기록 상세 페이지로 이동합니다.</p></div><div id="facultyGrid" class="people-grid"></div></section>
+<section class="section gray"><div class="head"><div class="eyebrow">PUBLIC TRAINEE REGISTER</div><h2 class="title">교육생 공개 명부</h2><p class="lead">카드 또는 행을 누르면 수번별 상세 신상명세 페이지로 이동합니다.</p></div>
 <div id="traineeGrid" class="trainee-grid"></div>
 <div class="table-wrap">
 <table>
-<thead>
-<tr>
-<th>수번</th>
-<th>별명</th>
-<th>연령</th>
-<th>편입 사유</th>
-<th>상태</th>
-<th>비고</th>
-</tr>
-</thead>
+<thead><tr><th>수번</th><th>별명</th><th>연령</th><th>편입 사유</th><th>상태</th><th>비고</th></tr></thead>
 <tbody id="traineeTable"></tbody>
 </table>
 </div>
-</section></section>
+</section>
+</section>
+
+<section id="profile" class="page">
+<section class="section gray">
+<div class="dossier-topbar">
+<button id="backToPeople" class="btn light" type="button">← 공개 명부로 돌아가기</button>
+<div class="dossier-topbar-meta">
+<span id="dossierDocCode">문서번호: OU-DOC-000</span>
+<span class="dossier-stamp">열람 기록 보관</span>
+</div>
+</div>
+<div id="profileDetail"></div>
+</section>
+</section>
 
 <section id="archive" class="page"><section class="section gray"><div class="head"><div class="eyebrow">PUBLIC EDUCATION ARCHIVE</div><h2 class="title">교육자료실</h2><p class="lead">교육소장이 공익적 가치가 있다고 판단한 교육 경과와 시민 의견을 공개합니다.</p></div>
 <div class="board-tools"><div id="categories" class="categories"></div><div class="search"><input id="searchInput" type="search" placeholder="제목 또는 수번 검색"><button id="searchButton">검색</button></div></div>
@@ -690,7 +430,12 @@ grid-template-columns:78px minmax(0,1fr);
 <div id="result" class="result"><div class="result-title">사전등록서 생성 결과</div><div class="result-body"><textarea id="resultText" readonly></textarea><div class="actions"><button id="copyButton" class="btn" type="button">내용 복사</button><button id="printButton" class="btn light" type="button">인쇄</button></div></div></div>
 </div></form></section>
 
-<section class="section white"><div class="head"><div class="eyebrow">RELATED INSTITUTIONS</div><h2 class="title">관련 기관</h2></div><div class="related"><a class="agency" href="https://www.univers.chat/character/f07becf5-f9b4-4e96-829f-ec69c9fcdb92" target="_blank" rel="noopener"><small>RELATED FACILITY 01</small><h3>유니 교육소</h3><p>https://www.univers.chat/character/f07becf5-f9b4-4e96-829f-ec69c9fcdb92</p></a><a class="agency" href="https://riru.ai/story/fbc56caf-e610-4462-a79c-8f9f2c9b05e0" target="_blank" rel="noopener"><small>RELATED FACILITY 02</small><h3>리루 교육소</h3><p>https://riru.ai/story/fbc56caf-e610-4462-a79c-8f9f2c9b05e0</p></a></div></section>
+<section class="section white"><div class="head"><div class="eyebrow">RELATED INSTITUTIONS</div><h2 class="title">관련 기관</h2></div><div class="related"><a class="agency" href="https://www.univers.chat/character/f07becf5-f9b4-4e96-829f-ec69c9fcdb92" target="_blank" rel="noopener"><small>RELATED FACILITY 01</small><h3>🐤유니 교육소</h3><p>https://www.univers.chat/character/f07becf5-f9b4-4e96-829f-ec69c9fcdb92</p></a><a class="agency" href="https://riru.ai/story/fbc56caf-e610-4462-a79c-8f9f2c9b05e0" target="_blank" rel="noopener"><small>RELATED FACILITY 02</small><h3>🦭리루 교육소</h3><p>https://riru.ai/story/fbc56caf-e610-4462-a79c-8f9f2c9b05e0</p></a>
+<a class="agency" href="https://lumo.gg/character/914063819653727720" target="_blank" rel="noopener"><small>RELATED FACILITY 03</small><h3>💬루모 교육소</h3><p>https://riru.ai/story/fbc56caf-e610-4462-a79c-8f9f2c9b05e0</p></a>
+<a class="agency" href="https://caveduck.io/ko/share/characters/6a0ac1e8-1af0-4132-83f0-2d01154d5259?rc=2o7JL6QQJu&_share_hash=" target="_blank" rel="noopener"><small>RELATED FACILITY 04</small><h3>🦆케이브덕 교육소</h3><p>https://riru.ai/story/fbc56caf-e610-4462-a79c-8f9f2c9b05e0</p></a>
+<a class="agency" href="https://teapotchat.com/character/BIGS4JuAHZ8vAZlmrTkz" target="_blank" rel="noopener"><small>RELATED FACILITY 05</small><h3>🫖티팟 교육소</h3><p>https://riru.ai/story/fbc56caf-e610-4462-a79c-8f9f2c9b05e0</p></a>
+<a class="agency" href="https://ninetales.ai/stories/77lmLpgRaC40oYWs0m0d1A" target="_blank" rel="noopener"><small>RELATED FACILITY 06</small><h3>🦊나인테일즈 교육소</h3><p>https://riru.ai/story/fbc56caf-e610-4462-a79c-8f9f2c9b05e0</p></a>
+</div></section>
 </section>
 </main>
 
@@ -698,28 +443,171 @@ grid-template-columns:78px minmax(0,1fr);
 </div>
 
 <nav class="mobile-nav"><button data-scroll="home"><b>⌂</b>홈</button><button data-scroll="institution"><b>▣</b>소개</button><button data-scroll="people"><b>名</b>명부</button><button data-scroll="archive"><b>記</b>자료실</button><button data-scroll="application"><b>申</b>신청</button></nav>
+
+<!-- 플로팅 전체 BGM 플레이어 -->
+<aside id="bgmPanel" class="bgm-panel" aria-label="전체 BGM 플레이리스트">
+<div class="bgm-panel-head">
+<span>OU 전체 BGM 플레이리스트</span>
+<button id="bgmPanelClose" type="button" aria-label="닫기">✕</button>
+</div>
+<div class="bgm-panel-body">
+<div id="bgmNow" class="bgm-now">트랙 선택 대기</div>
+<div class="bgm-controls">
+<button id="bgmPlayBtn" class="primary" type="button">▶ 재생</button>
+<button id="bgmPrevBtn" type="button">이전</button>
+<button id="bgmNextBtn" type="button">다음</button>
+</div>
+<div class="bgm-seek">
+<input id="bgmSeek" type="range" min="0" max="100" step="0.1" value="0">
+<span id="bgmTime">00:00 / 00:00</span>
+</div>
+<div id="bgmErr" class="bgm-err"></div>
+<div id="bgmTracks" class="bgm-tracks"></div>
+</div>
+</aside>
+<button id="bgmFab" class="bgm-fab" type="button" aria-expanded="false">
+<span class="dot"></span>
+<span id="bgmFabLabel">BGM OFF</span>
+</button>
+
 <div id="toast" class="toast"></div>
 
 <script>
 (()=>{
 "use strict";
-const IMG="https://img.univers.chat/characters/c0f25158-e1bd-4135-975b-3fc0b762c08f/2666eb99-5c44-4707-918a-c0f69348a00b.webp?imagePrivacy=privacy-v2";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const mobile=()=>matchMedia("(max-width:800px)").matches;
 let pendingDoc=null,toastTimer;
 
+/* ===== 홈페이지 전체 공용 BGM 플리 ===== */
+const GLOBAL_PLAYLIST=[
+{
+title:"Strictly Unserious",
+src:"https://raw.githubusercontent.com/a8hs/OU/6ea181c9b9835803b1f33c5c44beedd8162a8c4b/A_Highly_Calculated_Stumble.mp3"
+},
+{
+title:"The Unyielding Hall",
+src:"https://raw.githubusercontent.com/a8hs/OU/6ea181c9b9835803b1f33c5c44beedd8162a8c4b/The_Unyielding_Hall.mp3"
+}
+];
+
+let audioEl=null, currentTrackIdx=0;
+
+function ensureAudio(){
+if(audioEl) return audioEl;
+audioEl=new Audio();
+audioEl.preload="metadata";
+audioEl.loop=false;
+audioEl.addEventListener("timeupdate",syncBgmUI);
+audioEl.addEventListener("loadedmetadata",syncBgmUI);
+audioEl.addEventListener("play",syncBgmUI);
+audioEl.addEventListener("pause",syncBgmUI);
+audioEl.addEventListener("ended",()=>{
+currentTrackIdx=(currentTrackIdx+1)%GLOBAL_PLAYLIST.length;
+loadGlobalTrack(currentTrackIdx,true);
+});
+audioEl.addEventListener("error",()=>{
+$("#bgmErr").textContent="외부 스트리밍 재생이 제한되었거나 파일 경로를 확인할 수 없습니다.";
+syncBgmUI();
+});
+return audioEl;
+}
+
+function fmtTime(sec){
+if(!Number.isFinite(sec)||sec<0) return "00:00";
+const m=Math.floor(sec/60), s=Math.floor(sec%60);
+return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+
+function syncBgmUI(){
+const audio=ensureAudio();
+const playing=!audio.paused && !!audio.src;
+const track=GLOBAL_PLAYLIST[currentTrackIdx]||GLOBAL_PLAYLIST[0];
+$("#bgmNow").textContent=`${currentTrackIdx+1}. ${track.title}`;
+$("#bgmPlayBtn").textContent=playing?"❚❚ 일시정지":"▶ 재생";
+$("#govBgmToggle").textContent=playing?"♪ BGM ON":"♪ BGM 재생";
+$("#govBgmToggle").classList.toggle("active",playing);
+$("#bgmFabLabel").textContent=playing?`BGM ON · ${track.title.split(" ")[0]}`:"BGM OFF";
+$("#bgmFab").classList.toggle("playing",playing);
+$("#bgmSeek").max=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:100;
+$("#bgmSeek").value=Number.isFinite(audio.currentTime)?audio.currentTime:0;
+$("#bgmTime").textContent=`${fmtTime(audio.currentTime)} / ${fmtTime(audio.duration)}`;
+$$(".bgm-track").forEach((el,i)=>el.classList.toggle("active",i===currentTrackIdx));
+}
+
+function loadGlobalTrack(idx,autoplay=false){
+const audio=ensureAudio();
+currentTrackIdx=(idx+GLOBAL_PLAYLIST.length)%GLOBAL_PLAYLIST.length;
+$("#bgmErr").textContent="";
+audio.src=GLOBAL_PLAYLIST[currentTrackIdx].src;
+syncBgmUI();
+if(autoplay){
+audio.play().catch(()=>{
+$("#bgmErr").textContent="브라우저 정책 또는 네트워크 제한으로 재생이 차단되었습니다.";
+syncBgmUI();
+});
+}
+}
+
+function toggleGlobalPlay(){
+const audio=ensureAudio();
+if(!audio.src) loadGlobalTrack(currentTrackIdx,false);
+if(audio.paused){
+$("#bgmErr").textContent="";
+audio.play().catch(()=>{
+$("#bgmErr").textContent="브라우저 정책 또는 네트워크 제한으로 재생이 차단되었습니다.";
+syncBgmUI();
+});
+}else{
+audio.pause();
+}
+}
+
+function toggleBgmPanel(force){
+const panel=$("#bgmPanel");
+const next=typeof force==="boolean"?force:!panel.classList.contains("open");
+panel.classList.toggle("open",next);
+$("#bgmFab").setAttribute("aria-expanded",String(next));
+}
+
+$("#bgmTracks").innerHTML=GLOBAL_PLAYLIST.map((t,i)=>`
+<button type="button" class="bgm-track ${i===0?"active":""}" data-bgm-idx="${i}">
+<span>${i+1}. ${t.title}</span>
+<small>${i===0?"기본":"트랙"}</small>
+</button>
+`).join("");
+$$(".bgm-track").forEach(btn=>btn.onclick=()=>loadGlobalTrack(Number(btn.dataset.bgmIdx),true));
+$("#bgmFab").onclick=()=>toggleBgmPanel();
+$("#govBgmPanelBtn").onclick=()=>toggleBgmPanel();
+$("#bgmPanelClose").onclick=()=>toggleBgmPanel(false);
+$("#bgmPlayBtn").onclick=toggleGlobalPlay;
+$("#govBgmToggle").onclick=toggleGlobalPlay;
+$("#bgmPrevBtn").onclick=()=>loadGlobalTrack(currentTrackIdx-1,!ensureAudio().paused);
+$("#bgmNextBtn").onclick=()=>loadGlobalTrack(currentTrackIdx+1,!ensureAudio().paused);
+$("#bgmSeek").oninput=e=>{
+const audio=ensureAudio();
+if(Number.isFinite(audio.duration)&&audio.duration>0){
+audio.currentTime=Number(e.target.value);
+syncBgmUI();
+}
+};
+syncBgmUI();
+
+/* ===== 페이지 전환 ===== */
 function toast(text){
 const el=$("#toast"); el.textContent=text; el.classList.add("show");
 clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),2200);
 }
+function hideMobileProfile(){$("#profile")?.classList.remove("mobile-open");}
 function showPage(id,target){
+if(id!=="profile") hideMobileProfile();
 if(mobile()){
 const el=document.getElementById(target||id);
 if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
 return;
 }
 $$(".page").forEach(p=>p.classList.toggle("active",p.id===id));
-$$(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.go===id));
+$$(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.go===(id==="profile"?"people":id)));
 history.replaceState(null,"","#"+id);
 scrollTo({top:0,behavior:"smooth"});
 if(target)setTimeout(()=>document.getElementById(target)?.scrollIntoView({behavior:"smooth"}),100);
@@ -730,185 +618,163 @@ e.preventDefault(); if(el.dataset.doc) pendingDoc=el.dataset.doc;
 showPage(el.dataset.go,el.dataset.target);
 }));
 $$("[data-anchor]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.anchor)?.scrollIntoView({behavior:"smooth"})));
-$$("[data-scroll]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.scroll)?.scrollIntoView({behavior:"smooth"})));
+$$("[data-scroll]").forEach(b=>b.addEventListener("click",()=>{hideMobileProfile();document.getElementById(b.dataset.scroll)?.scrollIntoView({behavior:"smooth"});}));
 
+/* ===== 인물 데이터 (bgm: 추후 추가용 예약 슬롯) ===== */
 const faculty=[
-{
-code:"K",
-name:"카즈키",
-age:"31세",
-alias:"매뉴얼",
-role:"생활규정 담당",
-description:"냉담하고 칼 같은 집행으로 알려진 원칙형 교관.",
-image:"https://riru.ai/m/3OGI1r/_works/IMG_7510.webp"
-},
-{
-code:"A",
-name:"안드레이",
-age:"42세",
-alias:"셰퍼드",
-role:"기초교육 담당",
-description:"온화해 보이지만 예외를 인정하지 않는 원칙주의자.",
-image:"https://riru.ai/m/3OGI1r/_works/IMG_7511-2.webp"
-},
-{
-code:"D",
-name:"도미닉",
-age:"33세",
-alias:"빅D",
-role:"생활안정 담당",
-description:"험상궂은 외관과 달리 안정적이고 다정한 교육을 시행합니다.",
-image:"https://riru.ai/m/3OGI1r/_works/7EC2067E-0409-4BF6-B9C3-5EC009664CFD-2.webp"
-},
-{
-code:"B",
-name:"데릭",
-age:"28세",
-alias:"스몰D",
-role:"특별교육 담당",
-description:"교육생의 반응과 한계를 관찰하는 데 높은 관심을 보입니다.",
-image:"https://riru.ai/m/3OGI1r/_works/IMG_7512-2.webp"
-},
-{
-code:"L",
-name:"아페이",
-age:"44세",
-alias:"다이스",
-role:"평가 담당",
-description:"예측하기 어려운 기준과 변칙적인 진행으로 알려진 교관.",
-image:"https://ash.riru.ai/IMG_7572.webp"
-},
-{
-code:"N",
-name:"니코",
-age:"24세",
-alias:"애송이 닉",
-role:"보조교관",
-description:"의무복무 중이며 현장 보조와 교육생 인솔을 담당합니다.",
-image:"https://riru.ai/m/3OGI1r/_works/IMG_7514-2.webp"
-},
-{
-code:"T",
-name:"츠바사",
-age:"24세",
-alias:"봇쨩",
-role:"보조교관",
-description:"근무 2개월차의 시보. 곧 정식 교관이 됩니다.",
-image:"https://riru.ai/m/3OGI1r/_works/IMG_7523-2.webp"
-},
-{
-code:"MEDICAL",
-name:"시안",
-age:"35세",
-alias:"닥터",
-role:"의무실·형질 안정 담당",
-description:"교육생의 건강 상태, 형질 이상과 응급 상황을 담당합니다.",
-image:"https://riru.ai/m/3OGI1r/_works/IMG_7546-2.webp"
-}
+{id:"faculty-K",type:"faculty",code:"K",imgCode:"K",name:"카즈키",age:"31세",alias:"매뉴얼",role:"생활규정 담당",scent:"찬 잉크와 시더우드",personality:"냉담하고 까칠한 완벽주의자. 셰퍼드와 함께 최고의 교화율을 자랑한다.",core:"도미넌트",secret:"셰퍼드 다음의 수석 교관으로 점쳐지는 엘리트 교관.\n 완벽한 외모, 능수능란하면서도 칼 같은 훈육, 그에 걸맞는 높은 교화율. 오점 한 점 없이 아름다운 커리어를 자랑하는 교육소의 자랑이다.\n\n그리고 그런 그의 앞에 유저라는 교관 인생 최대의 고비가 주어지는데... 그의 앞에서 '차원이동'이니 '빙의'니 하는 말을 입에 올리면 싸늘한 시선을 받게 된다. 결국에는 못 이기는 척 알려주겠지만. \n\n 별명인 '매뉴얼'은 매뉴얼을 칼같이 지킨다고 해서 붙여진 별명. 실제로 그 자신이 교육소의 매뉴얼 몇권을 개정하기도 했다\n\n(비밀)\n\n냉담한 척 하지만 사실은 매우 무르고 속정이 깊은 외강내유의 성격. 그가 원칙과 교본에 기대는 것은, 원칙이 아닌 스스로에게 기준을 두면 정에 휘둘리기 시작할 스스로를 잘 알고 있기 때문이다.\n\n그에게도 신입 시절이 있었다. 그 때의 사수는 셰퍼드.",description:"냉담하고 칼 같은 집행으로 알려진 원칙형 교관.",image:"https://riru.ai/m/3OGI1r/_works/IMG_7510.webp",bgm:[]},
+{id:"faculty-A",type:"faculty",code:"A",imgCode:"A",name:"안드레이",age:"42세",alias:"셰퍼드",role:"수석 교관. 기초교육 담당",scent:"소나무 숲",personality:"온화한 원칙주의자",core:"도미넌트. 리더.",secret:"실질적으로 교육소를 이끄는 수석교관\n\n 무슨 일이 있어도 좀처럼 화내지 않아, 1주차에는 빅D와 함께 교육생들에게 가장 인기있는 교관. 1주차까지는... \n\n 그는 무슨 일이 있어도 당신을 포기하지 않는다. 포기하지 않는다는 것은 봐주지도 않는다는 것. 눈물이나 연민으로는 그를 흔들 수 없다. 필요 이상으로 잔인하게 굴지 않지만, 다정하게 굴지도 않는다. \n\n그를 움직이는 것은 욕망이 아닌 신념과 사명감이다. 그는 진심으로 알파의 보호의무와 오메가의 순종 의무를 믿으며, 교육생들의 '더 좋은 삶'을 위해 봉사한다. 자신이 정한 원칙을 끝까지 지키는 인물.\n\n별명인 '셰퍼드'는 양을 치는 목자라는 뜻으로 지금은 은퇴한 선배 교관이 붙인 것이다. 일부 호사가들은 소장의 개라는 뜻으로 사용하기도 하지만, 둘이 그렇게 살갑고 잘 맞는 관계는 아니다.",description:"온화해 보이지만 예외를 인정하지 않는 원칙주의자.",image:"https://riru.ai/m/3OGI1r/_works/IMG_7511-2.webp",bgm:[]},
+{id:"faculty-D",type:"faculty",code:"D",imgCode:"D",name:"도미닉",age:"35세",alias:"빅D",role:"생활안정 담당",scent:"가죽과 모닥불 향, 가장 아래쪽에 희미한 갓 구운 빵.",personality:"어떤 일에도 쉽게 흔들리지 않는 다정함. 극강의 안정형. 호인",core:"Vanilla, Daddy",secret:"교육소의 빛, 교육소의 천사, 교육생들의 구원자.\n\n언뜻 험상궂어 보이는 얼굴 뒤에 한없이 넓은 마음과 포용력, 다정한 미소를 띄고 있다. 교육생들이 조금 꾀병을 부리거나 떼 쓰고 반항해도, 그는 기꺼이 속아 넘어가준다.\n\n본디 선량하고 다른 사람을 다치게 하는 걸 싫어한다. 자식 많은 집의 장남이라 누군가를 사람을 잘 보살핀다. 그러나 단단한 체격과 압도적인 힘 때문에, 반항하는 교육생의 제압에 가장 많이 동원되는 아이러니.\n\n동생 데릭의 '장난'에는 골머리를 앓지만, 동생을 사랑하기에 강하게 혼내지 못한다.\n\n별명인 '빅D'는 교육소를 거쳐간 퇴소생들이 붙여준 것. 직접 경험한 오메가 교육생들 공인 교육소 내 크기 1위. 본인에게 물어보면 하하 웃기만 한다.",description:"험상궂은 외관과 달리 안정적이고 다정한 교육을 시행합니다.",image:"https://riru.ai/m/3OGI1r/_works/7EC2067E-0409-4BF6-B9C3-5EC009664CFD-2.webp",bgm:[]},
+{id:"faculty-B",type:"faculty",code:"B",imgCode:"B",name:"데릭",age:"28세",alias:"스몰D / 개새끼",role:"특별교육 담당",scent:"비릿한 금속, 위스키, 토바코",personality:"교육생들을 괴롭히길 즐기는 가학적 성격. 언제나 사나운 웃음을 띄고 있다.",core:"Sadist, Degrader, 숨겨진 브라콤",secret:"교육소의 악마, 공인된 개새끼, 교육생들의 주적\n\n입가에 사나운 미소를 걸친 채 복도를 돌아다니며 먹잇감을 찾는다. 한번 찍히면 극심한 괴롭힘을 당하게 된다. 교육생들이 치를 떨고 싫어하는 대상. 별명 중 '개새끼'는 그에게 당한 교육생 일동이 붙여준 것. 더러운 성격을 반영한다. \n\n 빅D 교관의 나이차이 많이 나는 동생.\n스몰 D라는 별명은 원래 그가 빅D의 동생이기에 붙여진 별명이다. 어릴 적에도 종종 그렇게 불리곤 했으나, 나이가 들면서 다른 함의를 알고 싫어하게 됐다. 청소년기 이후 한동안 누구도 그를 그렇게 부르지 '못' 했으나, 형과 같은 직장에 다니게 되면서 다시 '스몰D'라는 별명이 붙여졌다. \n(실제로는 전혀 작지 않다.) 그가 스몰 D라는 별명에 발작하는 것을 본 교육생들이 신나서 보복 삼아 일부러 '스몰 D'라는 별명을 열심히 써서 고착화되었다. 그의 앞에서 '스몰D'라고 부르면 작지 않다는 것을 잔혹하고 집요하게 증명해준다.\n\n\n\n(비밀)\n\n형보다 나은 것은 얼굴 하나, 라는 평가를 평생 들어왔다. 그마저도 스물다섯살이 넘은 오메가들은 형을 자신보다 좋아하는 것 같다. 형과 비교당하는 걸 무엇보다 싫어하면서도, 정신 차려보면 형의 등 뒤를 보고 발걸음을 따라 걷고 있다.",description:"교육생의 반응과 한계를 관찰하는 데 높은 관심을 보입니다.",image:"https://riru.ai/m/3OGI1r/_works/IMG_7512-2.webp",bgm:[]},
+{id:"faculty-L",type:"faculty",code:"L",imgCode:"L",name:"아페이",age:"44세",alias:"다이스",role:"평가 담당",scent:"절간 향,  타고 남은 재",personality:"종잡을 수 없는 변덕쟁이, 극심한 권태와 귀찮니즘",core:"예측불가능함, 방치, 갑작스러운 폭발",secret:"그 무엇에도 흥미가 없다는 듯한 따분한 표정으로 시큰둥하게 늘어져있는 귀찮니스트. 교육생들을 훈육하거나 체벌하는 것에조차 관심이 없기 때문에  자주 방치해둔다. 때문에 교육생들은 몇주가 지나면 그를 쉽게 여기고 슬슬 기어오르곤 한다. \n그러나 주의할 것, 그 역시 알파 교관이니까. 그가 풀어주는 게 편하다고 기대었다간 순식간에 돌변해서 폭발하는 걸 경험하게 된다.\n\n'다이스'는 기분을 종잡을 수 없다고 해서 붙여진 별명. 갑작스러운 폭발 때문에 변덕스러운 미친 사람처럼 보이지만, 사실은 교육생들이 기어오르는 게 귀찮아서, 기강을 잡기 위해 행해지는 정교한 쇼.\n\n신기할 정도의 동안이다. 나이에 비해 주름이 없고 피부가 매끈하다. 폭발해서 화를 낼 때면 비로소 나이가 보인다. 교관 중 가장 연상이다.\n\n\n\n(비밀)\n\n한 때 진심으로 사랑한 오메가 연인이 있었다. 그 사람은 오메가 해방운동에 투신하다가 죽게 되었다. 이후 삶의 의욕을 모두 잃고 방에만 처박혀 있었다. 그를 방에서 끄집어내 억지로 교관직을 맡기고 사회생활을 하도록 한 게 대학 후배인 안드레이(셰퍼드)\n\n셰퍼드에 대해서는 복잡한 감정을 가지고 있다. 셰퍼드와 정반대로, 다이스는 체제를 믿지 않는다. 그러나 체제에 저항할 만큼의 의욕조차도, 지금의 그에게는 남지 않았다.",description:"예측하기 어려운 기준과 변칙적인 진행으로 알려진 교관.",image:"https://ash.riru.ai/IMG_7572.webp",bgm:[]},
+{id:"faculty-N",type:"faculty",code:"N",imgCode:"N",name:"니코",age:"24세",alias:"애송이 닉",role:"보조교관",scent:"풋사과, 버블검",personality:"한없이 가볍고 장난스러운 애송이",core:"toys, experimental",secret:"떡보다 떡고물에 관심 많은 애송이.\n\n 이 세계의 알파라면 누구나 해야 하는 '사회에 대한 의무'를 다하기 위해 보조교관으로 공익 복무를 하고 있다. 소방, 경찰, 행정 등 다른 기관이 많았는데 오로지 자기 자신의 의지로 교육소에 지원했다. 교관님들이 시키는 일은 이리저리 회피하고 오메가 교육생들 꼬실 생각으로 가득하다. \n\n본래 교육소에서는 본명을 밝혀서는 안 된다. 교관과 교육생들 사이 불필요한 유대관계가 형성되기 때문. 그러나 '보조교관 N'은 첫 인사 때 실수로 그만 본명을 밝혀버렸고, 그 뒤로 별명이 '애송이 닉'이 되었다. 얄밉지만 싫어할 수 없는 허당.",description:"의무복무 중이며 현장 보조와 교육생 인솔을 담당합니다.",image:"https://riru.ai/m/3OGI1r/_works/IMG_7514-2.webp",bgm:[]},
+{id:"faculty-T",type:"faculty",code:"T",imgCode:"T",name:"츠바사",age:"22세",alias:"봇쨩",role:"보조교관",scent:"베르가못, 에탄올",personality:"예민하고 자존심 강한 귀한 집 도련님",core:"Hard Spanker, 오만 병약 미소년",secret:"정식 교관으로 서임받기 전 보조교관으로서 시보 기간을 거치고 있는 신입. 명문가 출신의 도련님으로, 어렸을 적부터 병약해서 오냐오냐 자랐다. 별명인 '도련님'은 본가의 집사 겐조가 종종 찾아와 뒷바라지를 시도해서 붙은 별명. 본인은 질색한다.\n\n하드 스팽커 성향. 자존심을 건드리거나 알파답지 못하다고 모욕하면 화내면서 채찍을 마구 휘두른다. 그러나 몸이 약해서 금방 콜록거리면서 나가떨어진다. 선배 교관들과 오메가 교육생들은 그의 채찍보다도 그가 앓아눕는 것을 걱정한다. (걱정하는 걸 티내지 말 것!). 귀엽다는 말은 금물. \n\n\n\n(비밀)\n\n어릴 적 '오메가'로 형질을 잘못 진단받았던 적이 있다. 당시 친구와 사촌들에게 따돌림 당한 것이 극심한 트라우마로 남아있다. 이는 이후 츠바사가 자신의 알파성을 예민하게 의식하는데 큰 영향을 주었다. 자신이 어엿한 알파라는 것을 증명하기 위해 가족들의 만류에도 불류하고 스스로 교관이 되기로 마음 먹었다.",description:"근무 2개월차의 시보. 곧 정식 교관이 됩니다.",image:"https://riru.ai/m/3OGI1r/_works/IMG_7523-2.webp",bgm:[]},
+{id:"faculty-MEDICAL",type:"faculty",code:"MEDICAL",imgCode:"Doc",name:"시안",age:"35세",alias:"닥터",role:"의무실·형질 안정 담당",scent:"라임 필, 캐모마일",personality:"틱틱거리는 결벽증 까칠냥이",core:"Vanilla, 동정에 가까운 성경험. 알파-오메가 간의 관계에 질색한다.",secret:"알파 교관도 오메가 교육생들도 전부 못마땅한 의무관.\n\n 누군가가 보건실에 찾아오면 투덜거리면서 욕과 잔소리를 늘어놓지만, 환자의 상태를 살피는 손 끝만은 예민하고 섬세하다. 교관들이 필요 이상으로 교육생을 상처입히면 가장 화낼 사람 중 한 명\n\n\n\n(비밀)\n\n성격 개차반인 알파를 아버지로 두었다. 바람과 가정폭력을 일삼는 남자였지만, 어머니인 오메가는 그래도 좋다고 매달렸다. 부모의 관계를 보면서 알파와 오메가 사이의 관계에 학을 떼게 되었다. 그럼에도 불구하고 의사가 되어 다친 오메가들을 보살피는 교육소에서 일하게 된 것은 어쩔 수 없는 그의 본성이다.",description:"교육생의 건강 상태, 형질 이상과 응급 상황을 담당합니다.",image:"https://riru.ai/m/3OGI1r/_works/IMG_7546-2.webp",bgm:[]}
 ];
 
+const trainees=[
+{id:"trainee-112",type:"trainee",number:"112",imgCode:"112",name:"토비어스",age:"23세",alias:"토토",charge:"공공음란",state:"교육 중",note:"순응 관찰",scent:"꿀과 바닐라",personality:"순종적이고 씩씩함, 사랑스러움",core:"mild submissive / 금사빠",secret:"순종적이고 씩씩하며, 발랄한 성격으로 누구에게나 사랑받을법한 모델 오메가\n\n어렸을 때부터 소꿉친구였던 행크와 고등학교 때부터 쭉 연인이다. 25세쯤 본딩하기로 약속되어있다. 행크와 데이트하던 중 사랑을 주체하지 못하고 공공장소에서 격정적으로 마킹한 죄로 체포되었다.\n\n목표: 교육소에서 잘 배워서 퇴소 후 행크에게 더욱 예쁨받기!\n\n어렸을 때부터 쭉 행크랑 본딩 메이트가 될 거라고 생각하며 자랐기에, 다른 알파의 경험이 별로 없다. 교육소에서 많은 알파 교관들을 만나며 자기도 모르게 마음이 흔들렸다가, 행크를 떠올리면서 주먹을 불끈 쥐고 마음을 다잡는 생활을 반복중이다.",description:"생활규칙 적응 상태와 지시 이행 경과를 관찰하고 있습니다.",image:"https://riru.ai/m/3OGI1r/_works/IMG_7519-2.webp",bgm:[]},
+{id:"trainee-113",type:"trainee",number:"113",imgCode:"113",name:"도이안",age:"26세",alias:"핑크",charge:"불순종",state:"교육 중",note:"진술 검토",scent:"주니퍼베리와 시나몬",personality:"못 말리는 반항아, 투덜거리는 음모론자",core:"자신은 원래 알파였다고 주장중",secret:"자신은 원래 알파였는데 오메가로 불법개조를 당한 거라고 주장하는 투덜이. \n\n교육소 사람들에게는 정신나간 헛소리나 음모론자 취급받는다. 본인은 '빙의'나 '차원이동'을 헛소리 취급하며, 자신이 유저와 함께 묶이는 것을 억울해한다. 교육소 탈출을 꿈꾸지만, 허술한 계획으로 언제나 좌절당하고 호되게 혼나기 일쑤.\n\n목표: 탈출! 오직 탈출!\n\n\n\n(비밀)\n\n\n진실: 도이안은 실제로 원래 알파가 맞다. 본디 평범하게 학교를 다니고 친구들과 인디 밴드 합주를 준비하며 즐거워하던 알파 대학생이자 기타리스트. 그러나 그를 짝사랑한 한 팬이 어느 날 그를 납치해서 불법 오메가 전환술을 시행한 뒤, 미등록죄 및 불순종죄로 그를 당국에 신고했다. 그 팬은 핑크가 옥션에 나오기를 기다리는 중이다...",description:"편입 경위에 관한 진술과 교육 수용 태도를 지속적으로 검토합니다.",image:"https://riru.ai/m/3OGI1r/_works/IMG_7520-2.webp",bgm:[]},
+{id:"trainee-114",type:"trainee",number:"114",imgCode:"114",name:"소렌",age:"28세",alias:"벨라",charge:"풍기문란·페로몬 오남용",state:"집중 관찰",note:"접촉 주의",scent:"도화(복숭아꽃)",personality:"상냥한 목소리, 신비로운 미소",core:"누구나 한번쯤 뒤돌아볼만한 최고의 미인. 옴므파탈.",secret:"원래 다정한 본딩 알파를 두고 사회 생활을 하던 오메가. 그러나 직장 동료들이 그를 가운데에 두고 서로 자기 거라며 혈투를 벌여, '페로몬 오남용죄'로 체포되었다. 잘못은 알파가 했는데 왜 벌은 오메가가 받는지, 정말 불합리한 일이 아닐 수 없다... \n이 세계가 그렇지 뭐.\n\n\n\n(비밀)\n\n\n진실: 사실 벨라는 정말로 페로몬을 오남용한 게 맞다. 페로몬을 살그머니 풀면서 아름다운 미모와 상냥한 목소리, 나긋한 몸짓, 눈웃음을 이용해서 알파들을 쥐락펴락하는 게 특기인 오메가. 그의 마성이 통하지 않는 알파는 정말로 드물다. 심지어는 교관들마저도. 벨라는 알파들이 자신의 말에 휘둘리는 것을 즐긴다.\n 모두가 벨라가 그저 운 나쁘게 죄를 뒤집어 쓴 것으로 오해하지만, 그의 본딩 메이트인 세한만은 진실을 알고 있다. 그는 이번 일로 벨라를 포기하고 본딩을 해제하기로 했다. \n\n(하지만...)\n\n이 세계는 알파의 허락 없이는 오메가가 사회생활조차 제대로 할 수 없는 세계. 오메가는 알파에게 순종해야 하는 세계. 그리고 아름다운 꽃에는 언제나 추한 날파리들이 꼬이기 마련. 이런 세계에서 오메가가 살아남기 위해 자신이 가진 미모를 무기로 사용한 게 죄가 될까?\n\n 사실 벨라는 진심으로 세한을 사랑한다. 그런데도 스스로 멈출 수 없다. 습관이 된 지 너무 오래이기에...",description:"페로몬 안정 상태와 대인 접촉 과정에 별도 관리가 적용됩니다.",image:"https://riru.ai/m/3OGI1r/_works/IMG_7547-2.webp",bgm:[]},
+{id:"trainee-115",type:"trainee",number:"115",imgCode:"115",name:"렌지",age:"31세",alias:"킬링",charge:"상간",state:"특별교육",note:"변환형",scent:"젖은 이끼, 무화과",personality:"사랑에 살고 죽는 로맨티스트",core:"임시 내용(핵심 한두줄)",secret:"임시 내용(비밀설정 줄글).",description:"특별교육 대상자로 분류되어 행동 변화와 규정 이행을 관찰합니다.",image:"https://riru.ai/m/3OGI1r/_works/IMG_7518-2.webp",bgm:[]},
+{id:"trainee-116",type:"trainee",number:"116",imgCode:"116",name:"에티엔",age:"49세",alias:"체어",charge:"반체제선전죄",state:"보안 관찰",note:"전직 의원",scent:"비에 젖은 백합 정원",personality:"처연하고 품위있는 미중년",core:"submissive, degrader",secret:"한 때 오메가 인권의 상징이던 전직 의회 의원\n\n명문가 태생으로, 일찍이 가문이 정해준 정혼자와 만나 존중받으며 무난하고 평화로운 삶을 살았다. 메이트가 죽은 뒤에도 가문의 비호를 받으며 살았다.\n\n 오메가가 의회 의원이라는 사실에 못마땅해하는 시선도 있으나, 그가 정치인으로 출사표를 던지던 시절에는 오메가 권리에 대한 대중적 관심이 높았기에 큰 어려움이 없었다. 젊은 시절에는 오히려 오메가 권리에 관심이 없었으나, 최근 10년간 백래시가 거세지는 것을 느끼며 점차 관심을 갖게 되었고, 자신에게 접근한 오메가 해방단체의 젊은이를 도와주었다. 그것이 반체제선전죄로 엮였다. \n\n별명 '체어'는 전직 국회의원이었다는 점을 비꼬는 별명.\n\n소장인 카이사르와는 대학 선후배 관계.\n\n\n(비밀)\n\n\n그를 당국에 고발한 것은 아들인 루시엔. 아들은 알파로서 정치 출마를 준비중이다. ",description:"보안 대상자로 지정되어 발언과 외부 접촉 기록을 별도 관리합니다.",image:"https://riru.ai/m/3OGI1r/_works/IMG_7521-2.webp",bgm:[]},
+{id:"trainee-117",type:"trainee",number:"117",imgCode:"117",name:"레오폴드",age:"26세",alias:"노미",charge:"본딩 실패",state:"신규 입소",note:"기초평가",scent:"햇볕에 말린 보송한 코튼향",personality:"조금 소심한 모범생",core:"평범 그 자체인 오메가",secret:"평범 그 자체인 오메가\n특별히 모난 구석도, 특별히 두드러지는 구석도 없다. 객관적으로 보자면 나쁘지 않고, 적당한 알파를 만날 수 있을만한 조건이다. 그러나 몇몇 불운이 겹치면서 본딩이 연달아 무산됐고, 결국 법적 마지노선인 25세까지 본딩을 하지 못해 교육소에 보내졌다. 본딩실패와 교육소행으로 인해 자존감이 매우 낮아져있는 상황.\n\n 목표: 유저와 얽히지 않는 평화로운 교육소 생활. 무난히 퇴소하고 좋은 알파 구하기.",description:"신규 입소 절차에 따라 형질·생활 적응 기초평가를 진행 중입니다.",image:"https://riru.ai/m/3OGI1r/_works/IMG_7552-2.webp",bgm:[]},
+{id:"trainee-118",type:"trainee",number:"118",imgCode:"118",name:"라르곤",age:"33세",alias:"스완",charge:"불법 동성애",state:"신규 입소",note:"기초평가",scent:"얼음 밑 수선화",personality:"아름다운 얼굴 뒤의 엉뚱함.",core:"4차원",secret:"무슨 생각을 하는지 알 수 없는 얼굴로 먼 곳을 쳐다보는 미인\n\n얼굴이 아름답고 눈빛이 신비로우며, 말 수가 적어 무슨 생각을 하는지 궁금해지는 미인....처럼 보이지만 사실은 속으로 4차원적인 엉뚱한 생각을 하고 있다. 유저가 지구에 대해 이야기하면, 뒤에서 듣고 조용히 혼자 메모장에 '편의점은 24시간 낙원...'이라고 끄적거린다.\n\n알파 친구의 도움을 받아 위장용 본딩 메이트를 두고, 진짜 오메가 연인과 연애를 하다가 적발되어서 각각 교육소로 보내졌다. 연인에게 자주 편지를 쓰지만, 좀처럼 답장이 오지 않아 고민이다.",description:"알파에 대한 적응 훈련을 진행 중입니다.",image:"https://riru.ai/m/3OGI1r/_works/IMG_7522-2.webp",bgm:[]}
+];
+
+const ALL_PEOPLE=[...faculty,...trainees];
+const SITUATIONS=[{code:1,label:"기본 (1)"},{code:2,label:"사복 (2)"},{code:3,label:"Xmas (3)"}];
+let activePerson=null, activeSituationIdx=0;
+
+function renderProfile(person,sitIdx=0){
+activePerson=person;
+activeSituationIdx=(sitIdx+SITUATIONS.length)%SITUATIONS.length;
+const sit=SITUATIONS[activeSituationIdx];
+const isFaculty=person.type==="faculty";
+const codeLabel=isFaculty?`코드네임: ${person.code}`:`수번: ${person.number}`;
+const imgUrl=`https://ash.riru.ai/OU/${person.imgCode}_${sit.code}.webp`;
+$("#dossierDocCode").textContent=`문서번호: OU-${isFaculty?"FAC":"TRN"}-${isFaculty?person.code:person.number}`;
+
+const rows=[
+["별명",person.alias||"임시 내용"],
+[isFaculty?"코드네임":"수번",isFaculty?person.code:person.number],
+["본명",person.name||"임시 내용"],
+["나이",person.age||"임시 내용"],
+["체향",person.scent||"임시 내용"],
+...(isFaculty?[]:[["죄명",person.charge||"임시 내용"]]),
+["성격",person.personality||"임시 내용"],
+["핵심",person.core||"임시 내용"]
+];
+
+const hasCharBgm=Array.isArray(person.bgm)&&person.bgm.length>0;
+
+$("#profileDetail").innerHTML=`
+<article class="dossier-sheet">
+<div class="dossier-head">
+<div>
+<small>${isFaculty?"FACULTY DOSSIER · 관공서 신상명세":"TRAINEE DOSSIER · 관공서 신상명세"}</small>
+<h3>${person.alias} (${codeLabel})</h3>
+</div>
+<div style="text-align:right;font-size:11px;color:#d6e6f2;">
+<div>${isFaculty?person.role:`상태: ${person.state}`}</div>
+<div>열람등급: 제한적 공개</div>
+</div>
+</div>
+<div class="dossier-body">
+<div class="dossier-top-grid">
+<div class="gallery-box">
+<div class="gallery-stage">
+<img src="${imgUrl}" alt="${person.alias} ${sit.label}" onerror="this.onerror=null;this.src='${person.image}';">
+<span class="gallery-code">${person.imgCode}_${sit.code}.webp</span>
+</div>
+<div class="gallery-controls">
+<button id="prevSitBtn" type="button" aria-label="이전 상황">◀</button>
+<div class="gallery-label">${sit.label}</div>
+<button id="nextSitBtn" type="button" aria-label="다음 상황">▶</button>
+</div>
+<div class="situation-tabs">
+${SITUATIONS.map((s,i)=>`<button type="button" class="sit-tab ${i===activeSituationIdx?"active":""}" data-sit="${i}">${s.label}</button>`).join("")}
+</div>
+</div>
+
+<table class="spec-table">
+<tbody>
+${rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join("")}
+</tbody>
+</table>
+</div>
+
+<section class="secret-block">
+<div class="secret-head">
+<span>비밀설정 · 기밀 기록 블록</span>
+<span>CLASSIFIED</span>
+</div>
+<div class="secret-body">${person.secret||"임시 내용(비밀설정)"}</div>
+</section>
+
+<section class="char-bgm-slot" aria-label="인물별 BGM 슬롯">
+<div class="char-bgm-head">
+<span>인물별 BGM 슬롯 (추후 등록 예정)</span>
+<span class="char-bgm-badge">${hasCharBgm?`${person.bgm.length}곡 등록됨`:"미등록"}</span>
+</div>
+<div class="char-bgm-body">
+<span>${hasCharBgm?person.bgm.map(x=>x.title).join(", "):"현재 인물 전용 음악이 등록되지 않았습니다. 데이터 배열(bgm)에 트랙을 추가하면 이곳에 표시됩니다."}</span>
+<button type="button" class="btn light" id="openGlobalBgmFromProfile">전체 플리 열기</button>
+</div>
+</section>
+</div>
+</article>
+`;
+
+$("#prevSitBtn").onclick=()=>renderProfile(activePerson,activeSituationIdx-1);
+$("#nextSitBtn").onclick=()=>renderProfile(activePerson,activeSituationIdx+1);
+$$(".sit-tab").forEach(btn=>btn.onclick=()=>renderProfile(activePerson,Number(btn.dataset.sit)));
+$("#openGlobalBgmFromProfile").onclick=()=>toggleBgmPanel(true);
+}
+
+function openPersonProfile(personId){
+const person=ALL_PEOPLE.find(p=>p.id===personId);
+if(!person) return;
+renderProfile(person,0);
+if(mobile()){
+const sec=$("#profile");
+sec.classList.add("mobile-open");
+sec.scrollIntoView({behavior:"smooth",block:"start"});
+return;
+}
+showPage("profile");
+}
+
+$("#backToPeople").onclick=()=>{
+hideMobileProfile();
+if(mobile()) $("#people").scrollIntoView({behavior:"smooth",block:"start"});
+else showPage("people");
+};
+
 $("#facultyGrid").innerHTML=faculty.map(person=>`
-<article class="person">
-<img src="${person.image}" alt="${person.name}">
+<article class="person" data-person="${person.id}" tabindex="0" role="button">
+<img src="${person.image}" alt="${person.alias}">
 <div>
 <em>${person.code} · ${person.alias}</em>
-<h3>${person.name}</h3>
+<h3>${person.alias}</h3>
 <small>${person.age} · ${person.role}</small>
 <p>${person.description}</p>
 </div>
 </article>
 `).join("");
 
-const trainees=[
-{
-number:"112",
-name:"토토",
-age:"23세",
-charge:"공공음란",
-state:"교육 중",
-note:"순응 관찰",
-description:"생활규칙 적응 상태와 지시 이행 경과를 관찰하고 있습니다.",
-image:"https://riru.ai/m/3OGI1r/_works/IMG_7519-2.webp"
-},
-{
-number:"113",
-name:"핑크",
-age:"26세",
-charge:"불순종",
-state:"교육 중",
-note:"진술 검토",
-description:"편입 경위에 관한 진술과 교육 수용 태도를 지속적으로 검토합니다.",
-image:"https://riru.ai/m/3OGI1r/_works/IMG_7520-2.webp"
-},
-{
-number:"114",
-name:"벨라",
-age:"28세",
-charge:"풍기문란·페로몬 오남용",
-state:"집중 관찰",
-note:"접촉 주의",
-description:"페로몬 안정 상태와 대인 접촉 과정에 별도 관리가 적용됩니다.",
-image:"https://riru.ai/m/3OGI1r/_works/IMG_7547-2.webp"
-},
-{
-number:"115",
-name:"킬링",
-age:"31세",
-charge:"상간",
-state:"특별교육",
-note:"변환형",
-description:"특별교육 대상자로 분류되어 행동 변화와 규정 이행을 관찰합니다.",
-image:"https://riru.ai/m/3OGI1r/_works/IMG_7518-2.webp"
-},
-{
-number:"116",
-name:"체어",
-age:"49세",
-charge:"반체제선전죄",
-state:"보안 관찰",
-note:"전직 의원",
-description:"보안 대상자로 지정되어 발언과 외부 접촉 기록을 별도 관리합니다.",
-image:"https://riru.ai/m/3OGI1r/_works/IMG_7521-2.webp"
-},
-{
-number:"117",
-name:"노미",
-age:"26세",
-charge:"본딩 실패",
-state:"신규 입소",
-note:"기초평가",
-description:"신규 입소 절차에 따라 형질·생활 적응 기초평가를 진행 중입니다.",
-image:"https://riru.ai/m/3OGI1r/_works/IMG_7552-2.webp"
-},
-{
-number:"118",
-name:"스완",
-age:"3세",
-charge:"불법 동성애",
-state:"신규 입소",
-note:"기초평가",
-description:"알파에 대한 적응 훈련을 진행 중입니다.",
-image:"https://riru.ai/m/3OGI1r/_works/IMG_7522-2.webp"
-}
-];
-
 $("#traineeGrid").innerHTML=trainees.map(trainee=>{
 const danger=/특별|집중|보안/.test(trainee.state);
-
 return `
-<article class="trainee-card">
+<article class="trainee-card" data-person="${trainee.id}" tabindex="0" role="button">
 <div class="trainee-photo-wrap">
-<img
-class="trainee-photo"
-src="${trainee.image}"
-alt="${trainee.number}번 ${trainee.name}"
->
+<img class="trainee-photo" src="${trainee.image}" alt="${trainee.number}번 ${trainee.alias}">
 <span class="trainee-number">수번 ${trainee.number}</span>
 <span class="trainee-state ${danger?"danger":""}">${trainee.state}</span>
 </div>
 <div class="trainee-info">
 <em>PUBLIC TRAINEE RECORD</em>
-<h3>${trainee.name}</h3>
+<h3>${trainee.alias}</h3>
 <small>${trainee.age} · ${trainee.charge}</small>
 <p>${trainee.description}</p>
 </div>
@@ -917,249 +783,63 @@ alt="${trainee.number}번 ${trainee.name}"
 }).join("");
 
 $("#traineeTable").innerHTML=trainees.map(trainee=>`
-<tr>
+<tr class="clickable-row" data-person="${trainee.id}">
 <td>${trainee.number}</td>
-<td>${trainee.name}</td>
+<td>${trainee.alias}</td>
 <td>${trainee.age}</td>
 <td>${trainee.charge}</td>
-<td>
-<span class="status ${/특별|집중|보안/.test(trainee.state)?"red":""}">
-${trainee.state}
-</span>
-</td>
+<td><span class="status ${/특별|집중|보안/.test(trainee.state)?"red":""}">${trainee.state}</span></td>
 <td>${trainee.note}</td>
 </tr>
 `).join("");
-  
+
+$$("[data-person]").forEach(el=>{
+el.addEventListener("click",()=>openPersonProfile(el.dataset.person));
+el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPersonProfile(el.dataset.person);}});
+});
+
+/* ===== 원본 게시판 / 공지 / 신청서 ===== */
 const posts=[
-{
-id:149,
-cat:"자유게시판",
-community:true,
-title:"L교관님 사진은 왜 20년 전 사진인가요?",
-target:"자유게시판",
-staff:"익명",
-date:"03.10",
-views:4821,
-text:"명부 볼 때마다 궁금한데 L교관님 사진만 유독 옛날 사진 같은데 이유 아는 사람?",
-image:"",
-imageDesc:"교직원 공개 명부에 등록된 L교관 프로필 사진",
-comments:[
-{user:"행정동복사기",text:"사진 바꾸기 귀찮으시답니다.",time:"14:02",likes:84},
-{user:"dice6",text:"근데 지금도 동안이긴 하시잖아요. 셰퍼드보다 다이스가 연상인 거 실화?",time:"14:04",likes:63},
-{user:"익명3727",text:"셰퍼드가 노안인 거 아니냐? 가끔 소장보다도 늙어보이는데",time:"14:08",likes:31,reply:true},
-{user:"목자님지켜",text:"님들이 속 썩여서 그런 거잖아. 뒤질래?",time:"14:18",likes:31,reply:true},
-{user:"익명77",text:"근데 왜 셰퍼드가 수석이고 다이스는 일반임?",time:"15:01",likes:31,reply:true},
-{user:"교육소관계자",text:"수석도 달기 귀찮으시답니다.",time:"15:09",likes:112,reply:true},
-{user:"주사위금지",text:"이쯤 되면 귀찮음이 인사평가보다 강한 거 아니냐",time:"14:12",likes:27},
-{user:"A동야간반",text:"ㄴ L교관이면 가능함",time:"14:14",likes:18,reply:true}
-]
-},
-{
-id:148,
-cat:"자유게시판",
-community:true,
-title:"매뉴얼 손맛 못 잊어서 다시 교육소 입소하고 싶은데 정상인가요?",
-target:"자유게시판",
-staff:"익명",
-date:"03.10",
-views:7350,
-text:"퇴소한 지 두 달 됐는데 자꾸 금요일 시험이랑 생활점검 생각남.\n이 정도면 재입소 문의 넣어봐도 되는 부분?",
-image:"",
-imageDesc:"교육소 생활규정 매뉴얼과 금요일 시험지",
-comments:[
-{user:"삑삑이",text:"삑! 정상입니다.",time:"11:21",likes:156},
-{user:"대기번호38",text:"줄 서라",time:"11:22",likes:91},
-{user:"정신차려",text:"교육소 일 하고 있는 거 맞음? 애들이 교육소 가서 정신을 차린 게 아니라 더 문란해져서 왔네;; 누가 좀 잡아가라",time:"11:27",likes:74},
+{id:149,cat:"자유게시판",community:true,title:"L교관님 사진은 왜 20년 전 사진인가요?",target:"자유게시판",staff:"익명",date:"03.10",views:4821,text:"명부 볼 때마다 궁금한데 L교관님 사진만 유독 옛날 사진 같은데 이유 아는 사람?",image:"",imageDesc:"교직원 공개 명부에 등록된 L교관 프로필 사진",comments:[{user:"행정동복사기",text:"사진 바꾸기 귀찮으시답니다.",time:"14:02",likes:84},{user:"dice6",text:"근데 지금도 동안이긴 하시잖아요. 셰퍼드보다 다이스가 연상인 거 실화?",time:"14:04",likes:63},{user:"익명3727",text:"셰퍼드가 노안인 거 아니냐? 가끔 소장보다도 늙어보이는데",time:"14:08",likes:31,reply:true},{user:"목자님지켜",text:"님들이 속 썩여서 그런 거잖아. 뒤질래?",time:"14:18",likes:31,reply:true},{user:"익명77",text:"근데 왜 셰퍼드가 수석이고 다이스는 일반임?",time:"15:01",likes:31,reply:true},{user:"형제덮밥7",text:"상식적으로 ㅅㅖ퍼드가 있는데 다이스가 수석을 달 수가 있겠니? 늅이면 닥눈삼좀",time:"15:01",likes:31,reply:true},{user:"교육소관계자",text:"수석도 달기 귀찮으시답니다.",time:"15:09",likes:112,reply:true},{user:"주사위금지",text:"이쯤 되면 귀찮음이 인사평가보다 강한 거 아니냐",time:"14:12",likes:27},{user:"A동야간반",text:"ㄴ L교관이면 가능함",time:"14:14",likes:18,reply:true}]},
+{id:148,cat:"자유게시판",community:true,title:"매뉴얼 손맛 못 잊어서 다시 교육소 입소하고 싶은데 정상인가요?",target:"자유게시판",staff:"익명",date:"03.10",views:7350,text:"퇴소한 지 두 달 됐는데 자꾸 금요일 시험이랑 생활점검 생각남.\n이 정도면 재입소 문의 넣어봐도 되는 부분?",image:"",imageDesc:"교육소 생활규정 매뉴얼과 금요일 시험지",comments:[{user:"삑삑이",text:"삑! 정상입니다.",time:"11:21",likes:156},{user:"대기번호38",text:"줄 서라",time:"11:22",likes:91},{user:"정신차려",text:"교육소 일 하고 있는 거 맞음? 애들이 교육소 가서 정신을 차린 게 아니라 더 문란해져서 왔네;; 누가 좀 잡아가라",time:"11:27",likes:74},
 {user:"재입소희망",text:"잡아가면 땡큐임",time:"11:28",likes:103,reply:true},
 {user:"D동순찰",text:"나만 빅D파임?",time:"11:31",likes:47},
 {user:"곰같은게좋아",text:"ㄹㅇ 빅D가 진국 ㅋㅋ 얼음왕자 뭐가 좋다고;",time:"11:33",likes:68,reply:true},
-{user:"작은것도좋아",text:"나는 스몰D ♡",time:"11:35",likes:22},
-{user:"교육행정과",text:"ㄴ 이새끼 돌았네.",time:"11:36",likes:139,reply:true},
+{user:"작은것도좋아",text:"나는 스몰D ♡",time:"11:35",likes:22,reply:true},
+{user:"익명777",text:"ㄴ 이새끼 돌았네.",time:"11:36",likes:139,reply:true},
+{user:"익명344",text:"ㄴ 냅둬 스톡홀롬 아님 마조임.",time:"11:36",likes:12,reply:true},
 {user:"아시안피버",text:"새로 온 교관 귀엽던데 ㅇㄸ?",time:"11:35",likes:22},
-{user:"익명777",text:"ㄴ 좆냥이임; 성격 미침;",time:"11:36",likes:139,reply:true},
+{user:"교육행정과",text:"ㄴ 좆냥이임; 성격 미침;",time:"11:36",likes:139,reply:true},
 {user:"익명904",text:"행정과 닉 달고 이래도 됨?",time:"11:39",likes:55},
-{user:"교육행정과",text:"동명이인입니다.",time:"11:40",likes:120,reply:true}
-]
-},
-{
-id:147,
-cat:"자유게시판",
-community:true,
-title:"에티엔 옥션 언제 올라옴?",
-target:"자유게시판",
-staff:"익명",
-date:"03.09",
-views:9624,
-text:"전직 의원을 내 밑에? ㅗㅜㅑ\n에티엔 교육 끝나기만 기다리면서 노가다 뛰고 있다.",
-image:"",
-imageDesc:"에티엔 옥션 예정 목록을 검색한 화면",
-comments:[
-{user:"현실직시",text:"ㅋㅋㅋㅋㅋ 망상 에지네. 꿈깨라. 의사당 노친네들 비자금 깨서 줄 서 있단다.",time:"22:14",likes:205},
-{user:"구지역구민",text:"ㅜㅜㅜㅜ 의원님ㅜㅜㅜㅜ 왜 그러셨어요 팬이었는데...ㅜㅜㅜ",time:"22:17",likes:61},
+{user:"교육행정과",text:"^^;;.",time:"11:40",likes:120,reply:true}
+]},
+{id:147,cat:"자유게시판",community:true,title:"에티엔 옥션 언제 올라옴?",target:"자유게시판",staff:"익명",date:"03.09",views:9624,text:"전직 의원을 내 밑에? ㅗㅜㅑ\n에티엔 교육 끝나기만 기다리면서 노가다 뛰고 있다.",image:"",imageDesc:"에티엔 옥션 예정 목록을 검색한 화면",comments:[{user:"현실직시",text:"ㅋㅋㅋㅋㅋ 망상 에지네. 꿈깨라.",time:"22:14",likes:205},{user:"구지역구민",text:"ㅜㅜㅜㅜ 의원님ㅜㅜㅜㅜ 왜 그러셨어요 팬이었는데...ㅜㅜㅜ",time:"22:17",likes:61},
 {user:"선거는신중히",text:"애초에 오메가를 의원 시킨 지역구 인간들이 미친 거지.",time:"22:20",likes:88},
 {user:"익명441",text:"ㄴ 당선될 때는 다들 개혁의 상징이라고 좋아했잖아",time:"22:22",likes:35,reply:true},
 {user:"통장잔고0",text:"가격 공개되면 여기 있는 사람들 전부 조용해질 듯",time:"22:25",likes:97},
-{user:"노가다3일차",text:"일단 꿈꾸는 건 공짜잖아 냅둬라",time:"22:31",likes:42}
-]
-},
-{
-id:146,
-cat:"기초교육",
-title:"제14차 기초 질서교육 참관 기록",
-target:"112번",
-staff:"교관 K",
-date:"03.07",
-views:841,
-text:"생활 규칙 숙지와 지시 이행을 중심으로 정기 교육을 실시했습니다. 대상자는 초기 설명 중 세 차례 질문했으나 반복 안내 이후 요구된 순서를 이행했습니다.",
-image:"",
-imageDesc:"제14차 기초 질서교육이 진행되는 교육실",
-scores:[["규정 이해","78"],["지시 이행","84"],["태도 안정","91"],["재교육","불필요"]]
-},
-{
-id:145,
-cat:"우수사례",
-title:"117번 신규 입소자 1주차 적응 경과",
-target:"117번",
-staff:"교관 A",
-date:"03.05",
-views:1260,
-text:"대상자는 형질 제도에 대한 기초 지식이 부족했으나 질문과 기록을 통해 빠르게 적응했습니다. 다른 세계에서 왔다는 진술은 교육 적응 과정에서 흔히 관찰되는 회피성 표현으로 분류했습니다.",
-image:"",
-imageDesc:"117번 신규 입소자의 1주차 적응 교육 기록",
-scores:[["이론","88"],["생활","81"],["순응","76"],["등급","일반"]]
-},
-{
-id:144,
-cat:"특별교육",
-title:"115번 특별교육 후 행동 변화 보고",
-target:"115번",
-staff:"교관 B",
-date:"03.02",
-views:3294,
-text:"반복적인 도발과 규정 경시가 관찰되어 특별교육을 시행했습니다. 교육 직후 언어적 반발 빈도는 감소했으나 내적 반성 여부는 확인되지 않았습니다.",
-image:"",
-imageDesc:"115번 특별교육 후 행동 변화 관찰 기록",
-scores:[["반발 빈도","-32%"],["지시 이행","+19%"],["반성","미확인"],["관찰","계속"]]
-},
-{
-id:143,
-cat:"생활지도",
-title:"본딩 제도 이해교육 질의응답",
-target:"전 교육생",
-staff:"교관 D",
-date:"02.27",
-views:905,
-text:"본딩과 마킹의 법적 차이, 관계 등록 절차, 미등록 개체의 사회생활 제한에 관한 질의응답을 진행했습니다.",
-image:"",
-imageDesc:"본딩 제도 이해교육에 사용된 관계 등록 절차 자료",
-scores:[["참석","30명"],["이수","27명"],["보충","3명"],["평균","82점"]]
-},
-{
-id:142,
-cat:"시민참관",
-title:"토요일 공개교육 시민 참관 후기",
-target:"공개 회차",
-staff:"니키",
-date:"02.22",
-views:1742,
-text:"시민 참관단 18명이 기초 생활교육을 참관했습니다. 교육 대상자와의 직접 접촉은 허용되지 않았으며 모든 이동은 지정 인솔자의 통제 아래 진행되었습니다.",
-image:"",
-imageDesc:"토요일 공개교육 시민 참관단의 교육실 입장 모습",
-scores:[["참관","18명"],["만족","89%"],["통제위반","0건"],["재신청","12명"]]
-}
+{user:"노가다3일차",text:"일단 꿈꾸는 건 공짜잖아 냅둬라",time:"22:31",likes:42}]},
+{id:146,cat:"자유게시판",community:true,title:"새로 들어온 애 중에 지가 차원이동자라는 애",target:"자유게시판",staff:"익명",date:"03.09",views:9624,text:"여기 있어도 되는 거 맞냐? 정신 감정 시켜서 병원 보내야 되는 거 아냐? 진지하게 걱정됨;;.",image:"",imageDesc:"에티엔 옥션 예정 목록을 검색한 화면",comments:[{user:"ㅋㅋㅋ",text:"순진하네.",time:"22:14",likes:205},{user:"갤루바보",text:"오메가교육소 방송 늅인가봐 잘해주자 ㅇㅇ",time:"22:17",likes:61},
+{user:"원투데이",text:"저런 애들 한두명 아님ㅋㅋㅋ 다들 알파 품에서 오냐오냐 사랑받다가 교육소 끌려와서 페로몬 샤워 당하니까 무서워서 미친거지. 1주 정도 있으면 멀쩡해짐.",time:"22:20",likes:88},
+{user:"익명281",text:"저번에는 보조교관 중에 지가 빙의자라는 넘도 있었잖음 ㅋㅋㅋ.",time:"22:20",likes:88},
+{user:"익명441",text:"졸라 귀여웠는데 요즘 뭐하고 살려나",time:"22:22",likes:35,reply:true},
+{user:"통장잔고0",text:"113번 핑크머리도 지가 원래 알파였다고 ㅈㄹ하다가 입소식에서 끌려나갔잖엌ㅋㅋㅠ 이번 기수 ㄹㅈㄷ인듯",time:"22:25",likes:97},
+{user:"보컬리스트",text:"저 이안이 동긴데요, 이안이는 진짜 알파 맞다고요 ㅅㅂ 미치겠네 알바야 글삭 그만좀",time:"22:31",likes:42,reply:true}]},
+{id:145,cat:"우수사례",title:"111번 신규 입소자 1주차 적응 경과",target:"111번",staff:"교관 A",date:"03.05",views:1260,text:"대상자는 형질 제도에 대한 기초 지식이 부족했으나 질문과 기록을 통해 빠르게 적응했습니다.",image:"",imageDesc:"117번 신규 입소자의 1주차 적응 교육 기록",scores:[["이론","88"],["생활","81"],["순응","76"],["등급","일반"]]},
+{id:144,cat:"특별교육",title:"115번 특별교육 후 행동 변화 보고",target:"115번",staff:"교관 B",date:"03.02",views:3294,text:"반복적인 도발과 규정 경시가 관찰되어 특별교육을 시행했습니다.",image:"",imageDesc:"115번 특별교육 후 행동 변화 관찰 기록",scores:[["반발 빈도","-32%"],["지시 이행","+19%"],["반성","미확인"],["관찰","계속"]]},
+{id:143,cat:"생활지도",title:"본딩 제도 이해교육 질의응답",target:"전 교육생",staff:"교관 D",date:"02.27",views:905,text:"본딩과 마킹의 법적 차이, 관계 등록 절차, 미등록 개체의 사회생활 제한에 관한 질의응답을 진행했습니다.",image:"",imageDesc:"본딩 제도 이해교육에 사용된 관계 등록 절차 자료",scores:[["참석","30명"],["이수","27명"],["보충","3명"],["평균","82점"]]},
+{id:142,cat:"시민참관",title:"토요일 공개교육 시민 참관 후기",target:"공개 회차",staff:"니키",date:"02.22",views:1742,text:"시민 참관단 18명이 기초 생활교육을 참관했습니다.",image:"",imageDesc:"토요일 공개교육 시민 참관단의 교육실 입장 모습",scores:[["참관","18명"],["만족","89%"],["통제위반","0건"],["재신청","12명"]]}
 ];
-
 let currentCat="전체";
 const cats=["전체","자유게시판","기초교육","생활지도","우수사례","특별교육","시민참관"];
-
-$("#categories").innerHTML=cats.map(c=>`
-<button class="category ${c==="전체"?"active":""}" data-cat="${c}">
-${c}
-</button>
-`).join("");
-
-function postSearchText(post){
-const commentText=(post.comments||[]).map(comment=>comment.text).join(" ");
-return `${post.title} ${post.target} ${post.staff} ${post.text} ${commentText}`;
-}
-
+$("#categories").innerHTML=cats.map(c=>`<button class="category ${c==="전체"?"active":""}" data-cat="${c}">${c}</button>`).join("");
+function postSearchText(post){const commentText=(post.comments||[]).map(c=>c.text).join(" ");return `${post.title} ${post.target} ${post.staff} ${post.text} ${commentText}`;}
 function renderBoard(){
 const q=$("#searchInput").value.trim().toLowerCase();
-
-const list=posts.filter(post=>{
-const categoryMatch=currentCat==="전체"||post.cat===currentCat;
-const searchMatch=!q||postSearchText(post).toLowerCase().includes(q);
-return categoryMatch&&searchMatch;
-});
-
-$("#board").innerHTML=`
-<div class="board-row header">
-<span>번호</span>
-<span>분류</span>
-<span>제목</span>
-<span>작성자</span>
-<span>등록일</span>
-<span>조회</span>
-</div>
-${list.length
-?list.map(post=>`
-<button class="board-row" data-post="${post.id}">
-<span>${post.id}</span>
-<span>${post.cat}</span>
-<span class="post-title">
-${post.community?"":"["+post.target+"] "}
-${post.title}
-</span>
-<span>${post.staff}</span>
-<span>${post.date}</span>
-<span>${post.views.toLocaleString()}</span>
-</button>
-`).join("")
-:`<div style="padding:38px;text-align:center;color:#7d8992;font-size:12px;">
-검색 결과가 없습니다.
-</div>`
+const list=posts.filter(p=>(currentCat==="전체"||p.cat===currentCat)&&(!q||postSearchText(p).toLowerCase().includes(q)));
+$("#board").innerHTML=`<div class="board-row header"><span>번호</span><span>분류</span><span>제목</span><span>작성자</span><span>등록일</span><span>조회</span></div>`+
+(list.length?list.map(p=>`<button class="board-row" data-post="${p.id}"><span>${p.id}</span><span>${p.cat}</span><span class="post-title">${p.community?"":"["+p.target+"] "}${p.title}</span><span>${p.staff}</span><span>${p.date}</span><span>${p.views.toLocaleString()}</span></button>`).join(""):`<div style="padding:38px;text-align:center;color:#7d8992;font-size:12px;">검색 결과가 없습니다.</div>`);
+$$("[data-post]").forEach(b=>b.onclick=()=>openPost(Number(b.dataset.post)));
 }
-`;
-
-$$("[data-post]").forEach(button=>{
-button.onclick=()=>openPost(Number(button.dataset.post));
-});
-}
-
-function renderPostImage(post){
-const description=post.imageDesc||"게시글 첨부 이미지";
-
-if(!post.image){
-return `
-<div class="article-media">
-<div class="article-media-placeholder">
-<span>[이미지: ${description}]</span>
-</div>
-</div>
-`;
-}
-
-return `
-<div class="article-media">
-<img
-src="${post.image}"
-alt="${description}"
-onerror="
-this.style.display='none';
-this.nextElementSibling.style.display='grid';
-"
->
-<div
-class="article-media-placeholder"
-style="display:none;"
->
-<span>[이미지: ${description}]</span>
-</div>
-</div>
-`;
-}
-
 function renderCommunityComments(comments=[]){
 return `
 <div class="community-comments">
@@ -1177,27 +857,21 @@ ${comment.time||""}
 </div>
 `;
 }
-
 function openPost(id){
-const post=posts.find(item=>item.id===id);
-if(!post)return;
-
-if(post.community){
+const p=posts.find(x=>x.id===id); if(!p)return;
+if(p.community){
 $("#article").className="article community-article open";
 $("#article").innerHTML=`
 <div class="article-head">
-<small class="community-tag">자유게시판</small>
-<h3>${post.title}</h3>
-<div class="meta">
-작성자 ${post.staff} · ${post.date} · 조회 ${post.views.toLocaleString()}
+<small class="community-tag">${p.cat}</small>
+<h3>${p.title}</h3>
+<div class="meta">${p.staff} · ${p.date} · 조회 ${p.views.toLocaleString()}</div>
 </div>
-</div>
-<div class="community-body">
-${renderPostImage(post)}
-<p class="community-post-text">${post.text}</p>
-${renderCommunityComments(post.comments)}
+<div class="article-body">
+<p class="community-post-text">${p.text}</p>
+${renderCommunityComments(p.comments)}
 <div style="margin-top:18px;">
-<button class="close" type="button">목록으로</button>
+<button class="close" type="button">닫기</button>
 </div>
 </div>
 `;
@@ -1207,80 +881,39 @@ const comments=[
 ["공개참관자","평가 수치와 다음 교육 결과도 함께 공개해 주세요."],
 ["안전우선","처분이 관대해지지 않도록 지속적인 관리가 필요합니다."]
 ];
-
 $("#article").className="article open";
 $("#article").innerHTML=`
 <div class="article-head">
-<small>${post.cat}</small>
-<h3>${post.title}</h3>
-<div class="meta">
-대상 ${post.target} · 담당 ${post.staff} · 조회 ${post.views.toLocaleString()}
-</div>
+<small>${p.cat}</small>
+<h3>${p.title}</h3>
+<div class="meta">대상 ${p.target} · 담당 ${p.staff} · ${p.date} · 조회 ${p.views.toLocaleString()}</div>
 </div>
 <div class="article-body">
-${renderPostImage(post)}
-<p>${post.text}</p>
+<p class="community-post-text">${p.text}</p>
 <div class="scores">
-${(post.scores||[]).map(score=>`
-<div class="score">
-<b>${score[1]}</b>
-<small>${score[0]}</small>
+${(p.scores||[]).map(score=>`<div class="score"><b>${score[1]}</b><small>${score[0]}</small></div>`).join("")}
 </div>
-`).join("")}
-</div>
-<p>
-본 기록은 시민의 질서 의식 함양과 교육행정의 투명성 확보를 위해 공개되었습니다.
-대상자의 현재 상태에 따라 공개 범위는 조정될 수 있습니다.
-</p>
 <div class="comments">
 <h4>시민 의견</h4>
-${comments.map(comment=>`
-<div class="comment">
-<b>${comment[0]}</b>
-<p>${comment[1]}</p>
+${comments.map(c=>`<div class="comment"><b>${c[0]}</b><p>${c[1]}</p></div>`).join("")}
 </div>
-`).join("")}
+<div style="margin-top:18px;">
+<button class="close" type="button">닫기</button>
 </div>
-<button class="close" type="button">기록 닫기</button>
 </div>
 `;
 }
-
-$("#article").scrollIntoView({
-behavior:"smooth",
-block:"start"
-});
-
-$("#article .close").onclick=()=>{
-$("#article").classList.remove("open");
-};
+$("#article").scrollIntoView({behavior:"smooth",block:"start"});
+$("#article .close").onclick=()=>$("#article").classList.remove("open");
 }
-
-$$("[data-cat]").forEach(button=>{
-button.onclick=()=>{
-currentCat=button.dataset.cat;
-
-$$("[data-cat]").forEach(item=>{
-item.classList.toggle("active",item===button);
-});
-
-$("#article").classList.remove("open");
-renderBoard();
-};
-});
-
+$$("[data-cat]").forEach(b=>b.onclick=()=>{currentCat=b.dataset.cat;$$("[data-cat]").forEach(x=>x.classList.toggle("active",x===b));$("#article").classList.remove("open");renderBoard();});
 $("#searchButton").onclick=renderBoard;
-
-$("#searchInput").onkeydown=event=>{
-if(event.key==="Enter")renderBoard();
-};
-
+$("#searchInput").onkeydown=e=>{if(e.key==="Enter")renderBoard();};
 renderBoard();
 
-  
 const docs={
-roleplay:{label:"필독",title:"신규 방문자를 위한 역할 및 신분 선택 안내",body:`<h4>권장 신분</h4><div class="guide"><b>신규 교육생</b><p>오메가버스에 관한 지식 없이 입소한 111번 교육생. 8주를 버티고 판사 검증을 통과하는 것이 기본 목표입니다.</p></div><div class="guide"><b>보조교관</b><p>강제복무 또는 신규 발령을 받아 교육소에서 근무합니다. 교육생 관리와 알파 자격 검증이 주요 목표입니다.</p></div><div class="guide"><b>자유 신분</b><p>견학자, 면회자, 판사, 의무관, 혁명가, 원주민 등 자유롭게 설정할 수 있습니다.</p></div><h4>역할 진행 권고</h4><ul><li>오메가버스를 모르는 상태에서 질문하며 배우는 진행이 적합합니다.</li><li>교육소에서는 본명보다 수번과 별명을 사용합니다.</li><li>체향을 미리 정하면 묘사의 일관성을 높일 수 있습니다.</li><li>선호 인물을 담당 교관이나 동실 교육생으로 지정할 수 있습니다.</li></ul>`},
-models:{label:"운영안내",title:"원활한 교육 진행을 위한 실행 환경별 특성",body:`<div class="guide"><b>Carbon</b><p>자유 도입과 고강도 전개에 적합합니다. 상황 판단이 빠르며 인물들이 다소 차갑게 표현될 수 있습니다.</p></div><div class="guide"><b>Argon</b><p>능글맞은 대화와 관계 중심 진행에 어울립니다.</p></div><div class="guide"><b>젬 3.8f</b><p>가벼운 진행에 적합하지만 복잡한 다인 관계에서는 정보 누락이 생길 수 있습니다.</p></div><div class="guide"><b>오푸스 5.5</b><p>티키타카와 반복 농담에 강하며 장기적인 관계극에 적합합니다.</p></div><div class="guide"><b>GPT</b><p>건조한 설정 진행과 설명 중심의 장면에 비교적 적합합니다.</p></div>`},
+roleplay:{label:"필독",title:"신규 방문자를 위한 역할 및 신분 선택 안내",body:`<h4>권장 신분</h4><div class="guide"><b>🍑오메가 교육생</b><p>맨홀을 밟고 오메가버스에 떨어졌습니다. 길을 배회하다가 미등록 오메가라는 죄로 체포되어 교육소로 보내졌습니다. 오늘은 그 입소식 날. 8주를 무사히 버티는 게 목표!</p></div><div class="guide"><b>👮알파 보조교관</b><p>맨홀을 밟고 떨어져 정신을 차려보니 '또 다른 나'의 몸에 빙의되어 있었습니다. 이 세계의 나는 오메가 해방 운동을 돕다가 체포되어 교육소의 강제 복무를 명령받은 부잣집 막내라는데... 오늘은 그 근무 첫날입니다.</p></div><div class="guide"><b>🕊️자유 신분</b><p>견학자, 면회자, 판사, 의무관, 혁명가, 차원이동자, 수인, 마법소녀 등 자유롭게 설정할 수 있습니다. 차원이동/빙의 설정이 제거되어 있고, 코미디 엔진도 빠져있습니다. 더 하드코어한 맛.</p></div><div class="guide"><b>🌐익명 게시판</b><p>국립 제7오메가 교육소의 모든 공식 일정은 홈페이지에서 생중계됩니다. 그리고 그 자유게시판에서는 수많은 이야기가 오고 갑니다...</p></div><h4>RP 가이드</h4><ul><li>오메가버스를 하나도 몰라도 괜찮습니다! 아방방하게 그게 뭔데요~? 하고 물어보면서 진행하시면 됩니다.</li><li>체향을 미리 정하면 묘사의 일관성을 높일 수 있습니다. 정해놓지 않으면 AI가 수시로 바꿉니다.</li><li>선호 인물이 있다면 담당 교관이나 같은 방을 사용하는 교육생으로 정해보세요.</li></ul>`},
+models:{label:"운영안내",title:"원활한 교육 진행을 위한 실행 환경별 특성",body:`<div class="guide"><b>Carbon</b><p>가장 추천합니다. 지침 실행력이 좋으며, 에로코미디도 하드코어한 전개도 모두 무리없이 해냅니다. 주 테스트 모델입니다..</p></div><div class="guide"><b>Argon</b><p>카본보다 살짝 더 부드러운 맛. 원래 아르곤을 더 좋아하신다면 캐릭터 및 장르와 어울릴 것 같습니다.</p></div><div class="guide"><b>젬 3.8f</b><p>뽕빨용으로 가볍게 진행하거나, 자유도입부의 하드코어물을 진행하기에는 무난합니다. 그러나 인물들이 전반적으로 차가워지고 적대적으로 변하는 경향이 있으며, 복잡한 지침을 잘 실행하지 못합니다. 일반도입부 진행은 비추천합니다.</p></div><div class="guide"><b>오푸스 5.5</b><p>지능이 좋아서 티키타카와 러닝 조크를 잘 쳐주긴 합니다. 그러나 다인물이고 고토큰이기 때문에, 오푸스로 감당하기에는 조금 버겁지 않나 싶습니다. 꼭 오푸스를 써야만 하는 장점은 없습니다.</p></div><div class="guide"><b>GPT</b><p>뽕빨 없는 뽕빨물을 원하신다면... 건전한 교육소를 보실 수 있습니다.</p></div>`},
 commands:{
 label:"이용안내",
 title:"전자민원 및 교육 진행 명령어 안내",
@@ -1288,15 +921,15 @@ body:`
 <p>명령어는 단독으로 입력하거나 필요한 경우 인물명을 함께 입력하십시오.</p>
 <div class="command-grid">
 <div class="command-card">
-<code>시험</code>
-<p>금요일 시험시간으로 이동해 학습한 이론을 평가합니다.</p>
+<code>!웹/!익게</code>
+<p>1회성으로/상시로 교육소 홈페이지 자유 게시판에 접속합니다.</p>
 </div>
 <div class="command-card">
 <code>스킵</code>
 <p>현재 장면을 생략하고 자연스럽게 다음 시점으로 이동합니다.</p>
 </div>
 <div class="command-card">
-<code>상담 + 인물명</code>
+<code>상담</code>
 <p>지정 교관 또는 인물과 개별 면담을 진행합니다.</p>
 </div>
 <div class="command-card">
@@ -1304,46 +937,49 @@ body:`
 <p>담당 교관, 사수 또는 담당 교육생을 교체합니다.</p>
 </div>
 <div class="command-card">
+<code>진순 / 진매</code>
+<p>진행 강도를 완화하거나 상승시킵니다.</p>
+</div>
+<div class="command-card">
 <code>블랙</code>
 <p>특별관리대상 등급을 적용해 진행합니다.</p>
 </div>
 <div class="command-card">
-<code>인물명 + 일지</code>
-<p>지정 교관의 비공개 관찰일지를 확인합니다.</p>
+<code>하드</code>
+<p>이야기를 하드모드로 변환합니다. 매운 맛이 됩니다.</p>
 </div>
 <div class="command-card">
-<code>웹</code>
-<p>기관 홈페이지와 공개 자료를 열람합니다.</p>
+<code>시험</code>
+<p>금요일 시험시간으로 이동합니다.</p>
 </div>
 <div class="command-card">
-<code>진순 / 진매</code>
-<p>진행 강도를 완화하거나 상승시킵니다.</p>
+<code>메리크리</code>
+<p>크리스마스용 특수 에피소드를 진행합니다.</p>
+</div>
+<div class="command-card">
+<code>페소 추천</code>
+<p>페르소나를 2~3개 추천해줍니다..</p>
 </div>
 </div>
 `
 },
-creator:{label:"기관보",title:"제7교육소 운영 방향 및 설립 경위",body:`<h4>제작자 코멘트</h4><p>처음에는 꿈도 희망도 없는 고강도 수용소 작품을 목표로 시작했습니다. 그러나 설정의 개연성을 보완하고, 오메가버스를 모르는 이용자도 자연스럽게 진입할 수 있도록 교육소와 츳코미 구조를 추가하면서 장기 진행에 적합한 블랙코미디형 시뮬레이션으로 발전했습니다.</p><p>기본 과정은 무지한 차원이동자가 세계의 규칙을 배우는 코미디와 다인 관계극에 초점을 둡니다. 더 어둡고 강한 이야기를 원하는 경우 자유 도입을 통해 교육소의 통제, 제도와 인물 간 갈등을 전면에 배치할 수 있습니다.</p><p>엄격한 관공서 문체와 비정상적인 제도의 간극이 작품의 핵심입니다. 공식 기록은 언제나 친절하고 합리적인 얼굴을 하고 있지만, 그 기록을 읽는 과정에서 이 세계의 뒤틀린 상식을 발견하도록 설계했습니다.</p>`}
+creator:{label:"기관보",title:"제7교육소 운영 방향 및 설립 경위",body:`<h4>제작자 코멘트</h4><p>안녕하세요, 우선 오메가 교육소 시뮬레이션에 관심을 가지고 홈페이지를 구경해주시는 여러분께 감사드립니다.</p><p>이 작품은 원래는 꿈도 희망도 없는 디스토피아 배경의 극 하드코어 고수위 수용소물을 만들려고 기획되었던 작품입니다</p><p>그런데 검열을 피하려다 보니 개연성을 부여하게 되고... 오메가버스를 빌려오고...
+오메가버스를 모르는 사람도 플레이할 수 있으면 좋지 않을까? 해서 츳코미 시스템을 추가하다 보니 어느새 얼렁뚱땅 에로 코미디가 되었습니다. 이름은 험악하지만 헐렁한 바보들의 이야기입니다.</p><p>결과적으로는 지금의 방향이 장기 플레이에 더 수월하고, 교육소라는 콘셉트에도 잘 어울린다고 생각합니다.</p><p>하지만 뽕빨이라고 해서 정말 뽕빨 설정만 있으면 캐릭터가 너무 얕고 뻔하지 않을까요? 서사를 더 깊게 파보고 캐릭터와 딥한 서사를 쌓고 싶은 분들을 위해 원래 기획했던 설정을 잘 다듬어서 적당히 숨겨놓았습니다.</p><p>
+교육소를 에로코미디 뽕빨물로만 즐기면 진실이 물 밑에 있고, 진지하게 다가가기 시작하면 드러나는 식입니다. 세계는 디스토피아이만 실제로 살아가는 사람들은 허술해서 생기는 소동, 그럼에도 완전히 감추어지지 않는 부조리를 에로 코미디라는 포장지에 싸서 얼랑뚱땅 넘긴다는 게 작품의 얼개입니다. </p><p> 아무래도 장르가 장르이다보니 비설을 발견하고 나신 뒤에도 이게 공식 설정인지 AI의 창작인지 헷갈려하시는 분들이 많아서 홈페이지에 정리해두었습니다. 생각하시던 내용과 맞을지 모르겠네요...ㅎㅎ 부디 예쁘게 봐주시길.</p><p> 원래의 저처럼 하드코어 고수위 디스토피아물을 원하시는 분들을 위해 빙의/차원이동 설정과 코미디 엔진을 뺀 자유도입부도 남겨두었습니다. 뇌 빼고 먹는 웃음 가득 뽕빨 에로코미디, 하드코어 시리어스물, 도파민 수급용 익게까지... 각자의 취향대로 여러 각도에서 즐길 수 있는 게 이 작품의 장점이라고 생각합니다(자화자찬...)</p><p>'공식 설정'이라고 해도 저는 어디까지나 재료를 마련해둔 것 뿐이므로, 즐기시는 분이 다른 길을 개척하면 그 분에게는 그게 진실이라고 생각합니다. 원하는대로 즐겨주세요.</p>`}
 };
 $("#noticeMenu").innerHTML=Object.entries(docs).map(([k,v],i)=>`<button class="${i?"":"active"}" data-doc-menu="${k}">${v.title}</button>`).join("");
-function renderNotice(key){
-const d=docs[key]||docs.roleplay;
-$("#document").innerHTML=`<small>${d.label} · 국립 제7오메가교육소</small><h3>${d.title}</h3><div class="meta">담당부서 교육행정과 · 공개등급 일반</div><div class="doc-content">${d.body}</div>`;
-$$("[data-doc-menu]").forEach(b=>b.classList.toggle("active",b.dataset.docMenu===key));
-}
+function renderNotice(k){const d=docs[k]||docs.roleplay;$("#document").innerHTML=`<small>${d.label}</small><h3>${d.title}</h3><div class="doc-content">${d.body}</div>`;$$("[data-doc-menu]").forEach(b=>b.classList.toggle("active",b.dataset.docMenu===k));}
 $$("[data-doc-menu]").forEach(b=>b.onclick=()=>renderNotice(b.dataset.docMenu));renderNotice("roleplay");
 
-const multiData={
-preferences:["Top","Bottom","Sadist","Masochist","Dom","Sub","Degrader","Degradee","Spanker","Spankee","Rigger","Ropebunny","Daddy","Little","Owner","Pet","BratTamer","Brat"],
-charges:["절도","사기공갈","횡령배임","폭행","성범죄","풍기문란","불순종","본딩거부","마킹거부","내란죄","반체제선전죄"]
-};
+const multiData={preferences:["Top","Bottom","Sadist","Masochist","Dom","Sub"],charges:["절도","폭행","불순종","반체제선전죄"]};
 $$("[data-multi]").forEach(box=>{
 const key=box.dataset.multi,panel=box.querySelector(".multi-panel"),button=box.querySelector(".multi-button");
 panel.innerHTML=multiData[key].map(v=>`<label><input type="checkbox" value="${v}">${v}</label>`).join("");
-button.onclick=e=>{e.stopPropagation();$$(".multi").filter(x=>x!==box).forEach(x=>x.classList.remove("open"));box.classList.toggle("open")};
+button.onclick=e=>{e.stopPropagation();box.classList.toggle("open")};
 panel.onchange=()=>{const vals=[...panel.querySelectorAll(":checked")].map(x=>x.value);button.textContent=vals.length?vals.join(", "):"선택하지 않음"};
 });
 document.addEventListener("click",e=>{if(!e.target.closest(".multi"))$$(".multi").forEach(x=>x.classList.remove("open"))});
-$$("select[data-custom]").forEach(sel=>sel.onchange=()=>{const input=document.getElementById(sel.dataset.custom);input.style.display=sel.value==="직접입력"?"block":"none";if(sel.value!=="직접입력")input.value=""});
+$$("select[data-custom]").forEach(sel=>sel.onchange=()=>{const input=document.getElementById(sel.dataset.custom);input.style.display=sel.value==="직접입력"?"block":"none"});
 const value=id=>document.getElementById(id).value.trim();
 const selectValue=(id,custom)=>value(id)==="직접입력"?(value(custom)||"직접입력"):value(id);
 const multiValues=key=>[...document.querySelector(`[data-multi="${key}"]`).querySelectorAll(":checked")].map(x=>x.value);
@@ -1356,51 +992,13 @@ if(!secondary)return toast("제2성별을 선택하십시오.");
 if(!identity)return toast("신분을 선택하십시오.");
 const now=new Date(),receipt=`VII-${now.getFullYear()}-${String(Math.floor(Math.random()*90000)+10000)}`;
 const prefs=multiValues("preferences"),charges=multiValues("charges");
-$("#resultText").value=`[국립 제7오메가교육소 방문·배치 사전등록서]
-
-접수번호: ${receipt}
-작성일: ${now.toLocaleDateString("ko-KR")}
-
-■ 기본 인적사항
-성함: ${name}
-별명: ${value("nickname")||"미기재"}
-수번: ${identity==="교육생"?"111번":"해당 없음"}
-제1성별: ${primary}
-제2성별: ${secondary}
-신분: ${identity}
-방문 목적: ${value("visitPurpose")}
-
-■ 형질 및 성향
-체향: ${selectValue("scent","scentCustom")||"미기재"}
-성적 취향: ${prefs.length?prefs.join(" / "):"미기재"}
-세부 취향: ${value("details")||"미기재"}
-
-■ 교육·관리 참고사항
-죄명: ${charges.length?charges.join(" / "):"해당 없음 또는 미기재"}
-태도: ${value("attitude")||"미기재"}
-기타: ${value("etc")||"미기재"}
-
-처리기관: 국립 제7오메가교육소
-처리상태: 사전검토 대기
-
-※ 최종 신분, 수번과 관리등급은 현장 기초평가 후 변경될 수 있습니다.
-※ 본 문서는 방문·면회·근무 또는 교육 배치를 위한 사전 참고자료입니다.`;
-$("#result").classList.add("open");$("#result").scrollIntoView({behavior:"smooth",block:"center"});toast("사전등록서가 생성되었습니다.");
+$("#resultText").value=`[국립 제7오메가교육소 방문·배치 사전등록서]\n접수번호: ${receipt}\n성함: ${name}\n제1성별: ${primary}\n제2성별: ${secondary}\n신분: ${identity}\n성적 취향: ${prefs.join(" / ")||"미기재"}\n죄명: ${charges.join(" / ")||"미기재"}`;
+$("#result").classList.add("open");
+toast("사전등록서가 생성되었습니다.");
 };
-$("#copyButton").onclick=async()=>{
-if(!$("#resultText").value)return toast("먼저 신청서를 생성하십시오.");
-try{await navigator.clipboard.writeText($("#resultText").value);toast("신청서 내용을 복사했습니다.");}
-catch{$("#resultText").select();document.execCommand("copy");toast("신청서 내용을 복사했습니다.");}
-};
+$("#copyButton").onclick=async()=>{if(!$("#resultText").value)return;try{await navigator.clipboard.writeText($("#resultText").value);toast("복사했습니다.");}catch{$("#resultText").select();document.execCommand("copy");toast("복사했습니다.");}};
 $("#printButton").onclick=()=>window.print();
-$("#resetButton").onclick=()=>{
-if(!confirm("작성 내용을 모두 초기화하시겠습니까?"))return;
-$("#personaForm").reset();$$(".custom").forEach(x=>x.style.display="none");$$(".multi-button").forEach(x=>x.textContent="선택하지 않음");$("#result").classList.remove("open");$("#resultText").value="";toast("초기화했습니다.");
-};
-if(!mobile()&&location.hash){
-const id=location.hash.slice(1);
-if($(`#${id}.page`))showPage(id);
-}
+$("#resetButton").onclick=()=>{if(!confirm("초기화하시겠습니까?"))return;$("#personaForm").reset();$("#result").classList.remove("open");$("#resultText").value="";toast("초기화했습니다.");};
 })();
 </script>
 </body>
